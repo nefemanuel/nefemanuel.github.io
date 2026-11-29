@@ -1,8 +1,10 @@
 ---
 layout: archive
 title: "R Package"
-permalink: /software/
+permalink: /r-package/
 author_profile: true
+redirect_from:
+  - /software/
 ---
 
 socialhousingR
