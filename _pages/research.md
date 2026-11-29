@@ -20,14 +20,14 @@ My thesis examines local authority housing disinvestment, tenure transitions and
 
 **From Whitehall to Town Hall: Housing, Austerity and the Reordering of Local Authority Budgets.** How cuts in central government funding changed what English local authorities spend on housing. In progress.
 
-Oxford Housing Research Group (OxHouse)
+Oxford Housing (OxHouse) Research Group 
 ======
 
-I co-founded and chair OxHouse, a cross-departmental group for researchers at the University of Oxford working on housing. We set it up in March 2025 because housing research at Oxford is spread across many departments, with the aim of encouraging exchange and collaboration between them.
+I co-founded and chair OxHouse, a cross-departmental group for researchers at the University of Oxford working on housing. The group was set up as housing research at Oxford is spread across many departments with the aim of encouraging exchange and collaboration between them.
 
-The group meets twice a term. Members present either early-stage projects in a short format or fully developed papers for detailed comment. We also share conferences, seminars and job postings, and put members with overlapping interests in touch with one another.
+The group meets twice a term. Members present either early-stage projects in a short format or fully developed papers for detailed comment. We also share conferences, seminars and job postings and put members with overlapping interests in touch with one another.
 
 Methods and data
 ======
 
-Two-way fixed effects and multilevel models, Bayesian estimation, and the harmonisation of administrative data on local authority housing and finance over time.
+I'm largely a quantitative scholar who has experience deploying two-way fixed effects and multilevel models, Bayesian estimation, and the harmonisation of administrative data on local authority housing and finance over time. I also have experience in qualitative research having interviewed residents who have left council housing due to its conditions.
