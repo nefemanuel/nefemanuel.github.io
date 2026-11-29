@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Software"
+title: "R Package"
 permalink: /software/
 author_profile: true
 ---
