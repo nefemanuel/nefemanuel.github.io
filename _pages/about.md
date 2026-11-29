@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a DPhil candidate in Social Intervention and Policy Evaluation at the Department of Social Policy and Intervention, University of Oxford, and a member of Nuffield College. My research asks what happens to council housing, and to the people who live in it, when local authorities have less to spend.
+I am a DPhil candidate in Social Intervention and Policy Evaluation at the Department of Social Policy and Intervention, University of Oxford. My research asks what happens to council housing, and to the people who live in it, when local authorities have less to spend.
 
 I study how local authorities' financial decisions shape the condition of council homes in England, and how those conditions in turn affect tenants' health and their routes out of the tenure. My thesis follows households over two decades by linking the British Household Panel Survey and Understanding Society to local government expenditure and housing records, and focuses on the period since austerity began in 2010.
 
