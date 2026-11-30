@@ -20,10 +20,10 @@ My thesis examines local authority housing disinvestment, tenure transitions and
 
 **From Whitehall to Town Hall: Housing, Austerity and the Reordering of Local Authority Budgets.** How cuts in central government funding changed what English local authorities spend on housing. In progress.
 
-Oxford Housing (OxHouse) Research Group 
+[Oxford Housing (OxHouse) Research Group](http://www.spi.ox.ac.uk/student-led-research-initiatives#oxhouse)
 ======
 
-I co-founded and chair OxHouse, a cross-departmental group for researchers at the University of Oxford working on housing. The group was set up as housing research at Oxford is spread across many departments with the aim of encouraging exchange and collaboration between them.
+I co-founded and chair [OxHouse](http://www.spi.ox.ac.uk/student-led-research-initiatives#oxhouse), a cross-departmental group for researchers at the University of Oxford working on housing. The group was set up as housing research at Oxford is spread across many departments with the aim of encouraging exchange and collaboration between them.
 
 The group meets twice a term. Members present either early-stage projects in a short format or fully developed papers for detailed comment. We also share conferences, seminars and job postings and put members with overlapping interests in touch with one another.
 
