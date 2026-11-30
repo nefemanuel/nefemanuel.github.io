@@ -13,7 +13,7 @@ I study how local authorities' financial decisions shape the condition of counci
 
 I was born and raised on a council estate in North London. My research is informed by that experience of the social, material and political conditions of everyday life in social housing as much as by academic interest. It underpins my commitment to understanding how housing systems produce and reproduce inequality and what poor-quality homes and disinvestment in local authority housing mean for low-income households.
 
-Before my doctorate, I worked in the UK civil service on trade policy and strategy. I studied economics at the University of Manchester and sociology at Oxford. I co-founded and chair the Oxford Housing (OxHouse) Research Group which brings together researchers working on housing across the University. My doctorate is generously funded by the Economic and Social Research Council.
+Before my doctorate, I worked in the UK civil service on trade policy and strategy. I studied economics at the University of Manchester and sociology at Oxford. I co-founded and chair the [Oxford Housing (OxHouse) Research Group](http://www.spi.ox.ac.uk/student-led-research-initiatives#oxhouse) which brings together researchers working on housing across the University. My doctorate is generously funded by the Economic and Social Research Council.
 
 Recent publication
 ======
