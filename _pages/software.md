@@ -48,5 +48,3 @@ Status
 ------
 
 The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or email me.
-
-Its development is supported by the Economic and Social Research Council (ES/P000649/1).
