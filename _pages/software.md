@@ -37,21 +37,20 @@ sh_plot(england)
 
 <img src="/images/rtb-sales-england.svg" alt="Right to Buy sales in England by year, 1980-81 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
 
-`england` has a row for every year from 1980-81. The table below shows only six of them, picked with this line.
+`england` has a row for every year from 1980. The table below shows only six of them, picked with the line under here. `year` is the year a financial year starts in, so 1982 is 1982-83.
 
 ```r
-years <- c("1982-83", "1990-91", "2000-01", "2010-11", "2020-21", "2024-25")
-england[england$year_label %in% years, c("year_label", "rtb_sales", "authorities")]
+england[england$year %in% c(1982, 1990, 2000, 2010, 2020, 2024), c("year", "rtb_sales", "authorities")]
 ```
 
-| Year | Homes sold | Councils reporting |
-|---------|-----------:|-------------------:|
-| 1982-83 | 167,123 | 354 |
-| 1990-91 | 76,332 | 354 |
-| 2000-01 | 52,380 | 354 |
-| 2010-11 | 2,752 | 326 |
-| 2020-21 | 6,918 | 312 |
-| 2024-25 | 7,617 | 296 |
+| year | rtb_sales | authorities |
+|------|----------:|------------:|
+| 1982 | 167,123 | 354 |
+| 1990 | 76,332 | 354 |
+| 2000 | 52,380 | 354 |
+| 2010 | 2,752 | 326 |
+| 2020 | 6,918 | 312 |
+| 2024 | 7,617 | 296 |
 
 **Households on council waiting lists by region.**
 
@@ -63,33 +62,32 @@ sh_plot(regions)
 
 <img src="/images/waiting-lists-regions.svg" alt="Households on council waiting lists by region, 1986-87 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
 
-The table compares two of the years in the chart, 2011-12 and 2024-25. `regions` holds every year.
+The table compares two of the years in the chart, 2011 and 2024. `regions` holds every year.
 
 ```r
-two <- regions[regions$year_label %in% c("2011-12", "2024-25"),
-               c("la_name", "year_label", "waiting_list")]
-wide <- tidyr::pivot_wider(two, names_from = year_label, values_from = waiting_list)
-wide$change <- round(100 * (wide[["2024-25"]] / wide[["2011-12"]] - 1))
-wide[order(-wide[["2024-25"]]), ]
+two <- regions[regions$year %in% c(2011, 2024), c("la_name", "year", "waiting_list")]
+wide <- tidyr::pivot_wider(two, names_from = year, values_from = waiting_list)
+wide$change <- round(100 * (wide[["2024"]] / wide[["2011"]] - 1))
+wide[order(-wide[["2024"]]), ]
 ```
 
-| Region | 2011-12 | 2024-25 | Change |
-|--------|--------:|--------:|-------:|
-| London | 380,301 | 341,009 | -10% |
-| North West | 238,822 | 209,887 | -12% |
-| Yorkshire and The Humber | 242,674 | 172,536 | -29% |
-| South West | 195,182 | 133,231 | -32% |
-| West Midlands | 188,364 | 127,179 | -32% |
-| South East | 234,736 | 117,590 | -50% |
-| East of England | 163,930 | 91,871 | -44% |
-| East Midlands | 120,956 | 84,013 | -31% |
-| North East | 86,919 | 63,211 | -27% |
+| Region | 2011 | 2024 | Change (%) |
+|--------|-----:|-----:|-----------:|
+| London | 380,301 | 341,009 | -10 |
+| North West | 238,822 | 209,887 | -12 |
+| Yorkshire and The Humber | 242,674 | 172,536 | -29 |
+| South West | 195,182 | 133,231 | -32 |
+| West Midlands | 188,364 | 127,179 | -32 |
+| South East | 234,736 | 117,590 | -50 |
+| East of England | 163,930 | 91,871 | -44 |
+| East Midlands | 120,956 | 84,013 | -31 |
+| North East | 86,919 | 63,211 | -27 |
 
-**A map by local authority.** Average housing association rents in 2025-26, with the colours set to run from blue for the lowest to red for the highest.
+**A map by local authority.** Average weekly rents charged by housing associations in 2025, with the colours set to run from blue for the lowest to red for the highest. These are housing association rents from the Regulator of Social Housing. Council rents are a separate series, in `sh_rents()`.
 
 ```r
-rent <- sh_rsh("rent net")
-sh_map(rent, colours = c("blue", "white", "red"))
+ha_rent <- sh_rsh("ha_rent_net")     # ha_ marks housing association figures
+sh_map(ha_rent, colours = c("blue", "white", "red"))
 ```
 
 <img src="/images/ha-rent-map.svg" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
@@ -97,13 +95,13 @@ sh_map(rent, colours = c("blue", "white", "red"))
 The five highest and five lowest of the 296 local authorities on the map come from sorting the same table.
 
 ```r
-latest <- rent[rent$year == max(rent$year) & !is.na(rent$ha_rent_net), c("la_name", "ha_rent_net")]
+latest <- ha_rent[ha_rent$year == max(ha_rent$year) & !is.na(ha_rent$ha_rent_net), c("la_name", "ha_rent_net")]
 latest <- latest[order(-latest$ha_rent_net), ]
 head(latest, 5)
 tail(latest, 5)
 ```
 
-| Highest | £ per week | Lowest | £ per week |
+| Highest housing association rent | £ per week | Lowest | £ per week |
 |---------|-----------:|--------|-----------:|
 | Camden | 170.57 | Rochdale | 96.83 |
 | Westminster | 166.96 | Northumberland | 96.09 |
@@ -116,7 +114,7 @@ tail(latest, 5)
 ```r
 sh_plot(lists, la = c("Hackney", "Islington"))
 sh_areas(lists, region = "London", la = -c("Hackney", "Islington"))
-sh_map(rent, region = "London")
+sh_map(ha_rent, region = "London")
 sh_find("empty homes")     # search for anything else in plain words
 ```
 
