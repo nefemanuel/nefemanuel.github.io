@@ -25,7 +25,7 @@ remotes::install_github("nefemanuel/socialhousingR")
 Examples
 ------
 
-Right to Buy sales in England since 1980. The package fetches every council's sales, adds them up and draws the chart.
+**Right to Buy sales in England since 1980.** The package fetches every council's sales, adds them up and draws the chart.
 
 ```r
 library(socialhousingR)
@@ -35,7 +35,14 @@ england <- sh_totals(rtb)
 sh_plot(england)
 ```
 
-<img src="/images/rtb-sales-england.svg" alt="Right to Buy sales in England by year, 1980-81 to 2024-25" style="max-width: 100%;">
+<img src="/images/rtb-sales-england.svg" alt="Right to Buy sales in England by year, 1980-81 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
+
+`england` has a row for every year from 1980-81. The table below shows only six of them, picked with this line.
+
+```r
+years <- c("1982-83", "1990-91", "2000-01", "2010-11", "2020-21", "2024-25")
+england[england$year_label %in% years, c("year_label", "rtb_sales", "authorities")]
+```
 
 | Year | Homes sold | Councils reporting |
 |---------|-----------:|-------------------:|
@@ -46,7 +53,7 @@ sh_plot(england)
 | 2020-21 | 6,918 | 312 |
 | 2024-25 | 7,617 | 296 |
 
-Households on council waiting lists by region.
+**Households on council waiting lists by region.**
 
 ```r
 lists <- sh_lahs("waiting list")
@@ -54,7 +61,17 @@ regions <- sh_totals(lists, by = "region")
 sh_plot(regions)
 ```
 
-<img src="/images/waiting-lists-regions.svg" alt="Households on council waiting lists by region, 1986-87 to 2024-25" style="max-width: 100%;">
+<img src="/images/waiting-lists-regions.svg" alt="Households on council waiting lists by region, 1986-87 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
+
+The table compares two of the years in the chart, 2011-12 and 2024-25. `regions` holds every year.
+
+```r
+two <- regions[regions$year_label %in% c("2011-12", "2024-25"),
+               c("la_name", "year_label", "waiting_list")]
+wide <- tidyr::pivot_wider(two, names_from = year_label, values_from = waiting_list)
+wide$change <- round(100 * (wide[["2024-25"]] / wide[["2011-12"]] - 1))
+wide[order(-wide[["2024-25"]]), ]
+```
 
 | Region | 2011-12 | 2024-25 | Change |
 |--------|--------:|--------:|-------:|
@@ -68,11 +85,38 @@ sh_plot(regions)
 | East Midlands | 120,956 | 84,013 | -31% |
 | North East | 86,919 | 63,211 | -27% |
 
-Choosing places. Names can be typed loosely, and a minus sign leaves places out.
+**A map by local authority.** Average housing association rents in 2025-26, with the colours set to run from blue for the lowest to red for the highest.
+
+```r
+rent <- sh_rsh("rent net")
+sh_map(rent, colours = c("blue", "white", "red"))
+```
+
+<img src="/images/ha-rent-map.svg" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
+
+The five highest and five lowest of the 296 local authorities on the map come from sorting the same table.
+
+```r
+latest <- rent[rent$year == max(rent$year) & !is.na(rent$ha_rent_net), c("la_name", "ha_rent_net")]
+latest <- latest[order(-latest$ha_rent_net), ]
+head(latest, 5)
+tail(latest, 5)
+```
+
+| Highest | £ per week | Lowest | £ per week |
+|---------|-----------:|--------|-----------:|
+| Camden | 170.57 | Rochdale | 96.83 |
+| Westminster | 166.96 | Northumberland | 96.09 |
+| Harrow | 166.03 | Rossendale | 93.55 |
+| Wokingham | 165.85 | County Durham | 93.22 |
+| Hammersmith and Fulham | 165.73 | Pendle | 93.06 |
+
+**Choosing places.** Names can be typed loosely, and a minus sign leaves places out.
 
 ```r
 sh_plot(lists, la = c("Hackney", "Islington"))
 sh_areas(lists, region = "London", la = -c("Hackney", "Islington"))
+sh_map(rent, region = "London")
 sh_find("empty homes")     # search for anything else in plain words
 ```
 
