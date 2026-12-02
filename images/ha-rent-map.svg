@@ -407,11 +407,11 @@
 </g>
 <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1NzYuMDA=)'>
 <image width='17.28' height='86.40' x='422.06' y='244.43' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEsCAYAAAACUNnVAAAAsUlEQVQ4jbWPwQ7DIAxDH2aTpv3/t05aW2CngWChTSvtYjmxYwMFingK8YiIewMhYkTchIgGyGLhOzaI/S60cTAHRNCvOlwE68Jix5b5bZ8Srlm8ve2DB+O0cn/se91tjo4zz/ifxfs+AioFVHKFMmEcW/ZTcBZ58y6e5WtRjrN8Ws3GS62ivBtlqr0wDciDz2nJRtEgmKOxS3WXhl1lFmypY2tlywZaEui9gV4rAKV8ANuwLHQSilYnAAAAAElFTkSuQmCC'/>
-<text x='444.32' y='315.36' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;' textLength='19.72px' lengthAdjust='spacingAndGlyphs'>£110</text>
-<text x='444.32' y='293.14' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;' textLength='21.74px' lengthAdjust='spacingAndGlyphs'>£130</text>
-<text x='444.32' y='270.92' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;' textLength='21.65px' lengthAdjust='spacingAndGlyphs'>£150</text>
-<text x='444.32' y='248.70' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;' textLength='21.25px' lengthAdjust='spacingAndGlyphs'>£170</text>
-<text x='422.06' y='238.37' style='font-size: 10.00px; font-family: Arial, Helvetica, sans-serif;' textLength='52.79px' lengthAdjust='spacingAndGlyphs'>£ per week</text>
+<text x='444.32' y='315.36' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;'>£110</text>
+<text x='444.32' y='293.14' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;'>£130</text>
+<text x='444.32' y='270.92' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;'>£150</text>
+<text x='444.32' y='248.70' style='font-size: 9.60px; font-family: Arial, Helvetica, sans-serif;'>£170</text>
+<text x='422.06' y='238.37' style='font-size: 10.00px; font-family: Arial, Helvetica, sans-serif;'>£ per week</text>
 <line x1='422.06' y1='311.87' x2='425.52' y2='311.87' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
 <line x1='422.06' y1='289.65' x2='425.52' y2='289.65' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
 <line x1='422.06' y1='267.43' x2='425.52' y2='267.43' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
@@ -420,11 +420,11 @@
 <line x1='435.89' y1='289.65' x2='439.34' y2='289.65' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
 <line x1='435.89' y1='267.43' x2='439.34' y2='267.43' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
 <line x1='435.89' y1='245.21' x2='439.34' y2='245.21' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<text x='29.15' y='35.89' style='font-size: 12.00px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;' textLength='102.36px' lengthAdjust='spacingAndGlyphs'>England, 2025-26</text>
-<text x='29.15' y='20.15' style='font-size: 14.00px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;' textLength='195.75px' lengthAdjust='spacingAndGlyphs'>Housing association net rent</text>
-<text x='29.15' y='530.54' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;' textLength='257.95px' lengthAdjust='spacingAndGlyphs'>General needs social rent: average weekly net rent, at 31 March.</text>
-<text x='29.15' y='541.76' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;' textLength='240.75px' lengthAdjust='spacingAndGlyphs'>Source: Regulator of Social Housing, Statistical Data Return.</text>
-<text x='29.15' y='552.98' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;' textLength='157.36px' lengthAdjust='spacingAndGlyphs'>Grey areas have no figure for this year.</text>
-<text x='29.15' y='564.20' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;' textLength='396.99px' lengthAdjust='spacingAndGlyphs'>Boundaries: Office for National Statistics. Contains OS data © Crown copyright and database right.</text>
+<text x='29.15' y='35.89' style='font-size: 12.00px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>England, 2025-26</text>
+<text x='29.15' y='20.15' style='font-size: 14.00px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;'>Housing association net rent</text>
+<text x='29.15' y='530.54' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>General needs social rent: average weekly net rent, at 31 March.</text>
+<text x='29.15' y='541.76' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>Source: Regulator of Social Housing, Statistical Data Return.</text>
+<text x='29.15' y='552.98' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>Grey areas have no figure for this year.</text>
+<text x='29.15' y='564.20' style='font-size: 8.50px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>Boundaries: Office for National Statistics. Contains OS data © Crown copyright and database right.</text>
 </g>
 </svg>
