@@ -33,7 +33,7 @@ The package reads the official published tables. Each has its own function, and 
 | Live table 104 | Homes by tenure, England, 1801 on | `sh_live_table(104)` |
 | Live table 115 | Housing association homes by district, 1997 on | `sh_live_table(115)` |
 | Live tables 702 and 704 | Average weekly rents by district, council and housing association, to 2022-23 | `sh_live_table(702)`, `sh_live_table(704)` |
-| Live tables 691 and 692 | Quarterly Right to Buy sales and receipts, to 2020-21 | `sh_live_table(691)`, `sh_live_table(692)` |
+| Live tables 691 and 692 | Quarterly Right to Buy sales and receipts, to 2020-21 | `sh_rtb_quarterly()` joins the two |
 | Social housing sales and demolitions | Sales by scheme, 1980-81 on | `sh_sales()` |
 | Affordable housing supply | New affordable homes, 1991-92 on | `sh_supply()` |
 | Regulator of Social Housing returns | Housing association stock and rents, 2017 on | `sh_rsh("")` |
