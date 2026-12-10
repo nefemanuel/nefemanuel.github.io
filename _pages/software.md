@@ -191,6 +191,35 @@ What it covers
 
 It also puts every year on consistent council boundaries, works out totals and rates such as the vacancy rate, and says where each figure came from and how to cite it.
 
+Published figures reproduced
+------
+
+The package reproduces figures published by MHCLG, Shelter, the National Audit Office and academic work. Two of them, with the code.
+
+**1.34 million households on council waiting lists at 31 March 2025 (MHCLG).**
+
+```r
+library(dplyr)
+
+sh_lahs("waiting_list", years = 2024) %>%
+  sh_totals() %>%
+  select(year, waiting_list)
+#> 2024-25   1,340,527
+```
+
+**Right to Buy sales peaked at 167,000 in 1982-83 (Tunstall 2020).**
+
+```r
+sh_sales(landlord = "local_authority", type = "sale") %>%
+  filter(disposal_scheme == "Right to Buy") %>%
+  group_by(year) %>%
+  summarise(sold = sum(value)) %>%
+  slice_max(sold, n = 1)
+#> 1982-83   167,123
+```
+
+`?sh_worked_examples` in the package has all eleven, each with its source and code.
+
 Status
 ------
 
