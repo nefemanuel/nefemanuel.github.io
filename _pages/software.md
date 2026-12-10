@@ -111,11 +111,11 @@ regions %>%
 | East Midlands | 120,956 | 84,013 | -31 |
 | North East | 86,919 | 63,211 | -27 |
 
-**A map by local authority.** Average weekly social rent charged by housing associations in 2025-26, with the colours set to run from blue for the lowest to red for the highest. `sh_rsh()` reads the Regulator of Social Housing's data, and that covers housing associations only. `ha_social_rent_net` is the net rent on general needs homes let at social rent. Affordable Rent is a separate measure, `ha_affordable_rent_gross`. It is only published gross, with service charges included. Council rents are in `sh_rents()`.
+**A map by local authority.** Average weekly social rent charged by housing associations in 2025-26, with the default colours, blue for the lowest through white to red for the highest. Give your own with `colours = c("navy", "gold")`, or `colours = "viridis"` for a colour-blind-safe scale. `sh_rsh()` reads the Regulator of Social Housing's data, and that covers housing associations only. `ha_social_rent_net` is the net rent on general needs homes let at social rent. Affordable Rent is a separate measure, `ha_affordable_rent_gross`. It is only published gross, with service charges included. Council rents are in `sh_rents()`.
 
 ```r
 ha_rent <- sh_rsh("ha_social_rent_net")     # housing association social rent, general needs
-sh_map(ha_rent, colours = c("blue", "white", "red"))
+sh_map(ha_rent)
 ```
 
 <img src="/images/ha-rent-map.svg" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
