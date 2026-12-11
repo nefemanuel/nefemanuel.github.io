@@ -151,7 +151,7 @@ sold <- sh_lahs("rtb_sales") %>%
   transmute(year_start, homes = rtb_sales, series = "Sold under Right to Buy")
 
 # Affordable homes completed by councils, England, by year
-built <- sh_supply(provider = "local_authority", by = "none") %>%
+built <- sh_supply(landlord = "local_authority", by = "none") %>%
   sh_totals() %>%
   transmute(year_start, homes = value, series = "Completed by councils")
 
