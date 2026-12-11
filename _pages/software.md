@@ -42,6 +42,15 @@ The package reads the official published tables. Each has its own function, and 
 
 An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS measure, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
 
+To look through whole tables, `sh_load()` puts some or all of them in your workspace, where they show in the Environment pane in RStudio and open with a click.
+
+```r
+sh_load()                       # lists the tables it can load
+sh_load(c("lahs", "sales"))     # loads those two as `lahs` and `sales`
+sh_load("all")                  # loads every table
+View(sales)
+```
+
 The examples below use LAHS for Right to Buy sales and waiting lists, the affordable housing supply data for homes completed by councils, and the Regulator's returns for housing association rents.
 
 Examples
