@@ -2,8 +2,6 @@
 
 Source for the academic website of Neftalem Emanuel: <https://nefemanuel.github.io>
 
-Built with the [Academic Pages](https://github.com/academicpages/academicpages.github.io) Jekyll template (MIT licence) and deployed by the GitHub Actions workflow in `.github/workflows/jekyll.yml`.
-
 ## Where things live
 
 - `_pages/` – About, Research, Software and CV pages
