@@ -351,7 +351,7 @@ Sources, in alphabetical order:
 Worksheet
 ------
 
-A [case study worksheet](/files/socialhousingR-worksheet.html) takes about an hour and goes from loading a table to fixed effects and multilevel models. A research lead asks whether councils that build more social rent homes have shorter waiting lists, and her two analysts disagree. Each scene tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
+A [case study worksheet](/files/socialhousingR-worksheet.html) takes about an hour and goes from loading a table to fixed effects and multilevel models. A research lead asks whether councils that build more social rent homes have shorter waiting lists, and her two analysts disagree. Each scenario tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
 
 Status
 ------
