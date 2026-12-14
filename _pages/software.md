@@ -42,28 +42,34 @@ The package reads the official published tables. Each has its own function, and 
 
 An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS measure, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
 
-The quickest way in is `sh_load()`. It puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click.
+How to load
+------
+
+`sh_load()` puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click.
 
 ```r
 sh_load()                                   # lists the tables it can load
-sh_load(c("lahs", "supply", "sales"))       # loads these three as `lahs`, `supply` and `sales`
-sh_load("all")                              # or every table
+sh_load("all")                              # loads every table
 ```
 
-The examples below start from loaded tables: `lahs` for Right to Buy sales and waiting lists, `supply` for homes completed by councils, `rsh` and `rents` for rents, `hbt` for homes by tenure and `finance` for council housing finance. Open any of them first to see what there is to chart. Once you know which measures you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
-
-
-Examples
-------
-
-**Right to Buy sales in England since 1980.** Load the tables, add up every council's sales and draw the chart.
+The examples below start from seven loaded tables. Run this once, then open any table to see what there is to chart: `View(lahs)`, `names(rents)`, `unique(finance$measure)`.
 
 ```r
 library(socialhousingR)
 library(dplyr)
+library(ggplot2)
 
-sh_load(c("lahs", "supply", "rsh", "hbt", "rents", "finance"))   # six tables appear in your workspace
+sh_load(c("lahs", "supply", "rsh", "ha_homes", "hbt", "rents", "finance"))   # seven tables appear in your workspace
+```
 
+Once you know which measures you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
+
+Examples
+------
+
+**Right to Buy sales in England since 1980.** Every council's sales, added up and charted.
+
+```r
 england <- sh_totals(lahs, measure = "rtb_sales")
 sh_plot(england)
 ```
@@ -146,11 +152,26 @@ slice_min(latest, ha_social_rent_net, n = 5)
 | Wokingham | 165.85 | Northumberland | 96.09 |
 | Hammersmith and Fulham | 165.73 | Rochdale | 96.83 |
 
+**A map of change.** `ha_homes` counts housing association homes in each district on 1 April. This works out the change in each London borough between 2010 and 2025 and maps it. On a map of change white is no change, blue a fall and red a rise. London as a whole went from 370,300 to 431,040 homes.
+
+```r
+change <- ha_homes %>%
+  sh_areas(region = "London") %>%
+  group_by(la_code) %>%
+  mutate(change = 100 * (value / value[year == "2009-10"] - 1)) %>%
+  ungroup() %>%
+  filter(year == "2024-25")
+
+sh_map(change, value = "change", region = "London") +
+  labs(title = "Change in housing association homes, London",
+       subtitle = "1 April 2010 to 1 April 2025", fill = "% change")
+```
+
+<img src="/images/ha-homes-change-london.svg" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
+
 **Two tables on one chart.** The loaded tables are ordinary tables, so they go straight into `dplyr` and `ggplot2`. This sets council homes sold under Right to Buy against the affordable homes councils completed, from 1991-92, the first year of the supply figures. Completed homes include acquisitions as well as new build.
 
 ```r
-library(ggplot2)
-
 # Council homes sold under Right to Buy, England, by year
 sold <- lahs %>%
   group_by(year_start) %>%
