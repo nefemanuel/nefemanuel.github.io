@@ -257,6 +257,13 @@ sh_map(rsh, measure = "ha_social_rent_net", region = "London")
 sh_find("empty homes")     # search for anything else in plain words
 ```
 
+**Your own caption.** Every chart and map says where its figures came from, underneath. To write your own, turn that off and add yours.
+
+```r
+sh_plot(lahs, measure = "waiting_list", la = "Hackney", cite = FALSE) +
+  labs(caption = "My own caption")
+```
+
 What it covers
 ------
 
