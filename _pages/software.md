@@ -33,7 +33,7 @@ The package reads the official published tables. Each has its own function, and 
 | Live table 104 | Homes by tenure, England, 1801 onwards | `sh_hbt()` |
 | Live table 115 | Housing association homes by district, 1997 onwards | `sh_ha_homes()` |
 | Live tables 702 and 704 | Average weekly rents by district, council and housing association, to 2022-23 | `sh_rents()` joins the two |
-| Live tables 691 and 692 | Quarterly Right to Buy sales and receipts, to 2020-21 | `sh_rtb_quarterly()` joins the two |
+| Live tables 691 and 692 | Quarterly Right to Buy sales and receipts, to 2020-21 | `sh_rtb()` puts them beside the annual LAHS figures; `sh_rtb("quarterly")` gives them alone |
 | Social housing sales and demolitions | Sales by scheme, 1980-81 onwards | `sh_sales()` |
 | Affordable housing supply | New affordable homes, 1991-92 onwards | `sh_supply()` |
 | Regulator of Social Housing returns | Housing association stock and rents, 2017 onwards | `sh_rsh("")` |
@@ -42,27 +42,29 @@ The package reads the official published tables. Each has its own function, and 
 
 An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS measure, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
 
-To look through whole tables, `sh_load()` puts some or all of them in your workspace, where they show in the Environment pane in RStudio and open with a click.
+The quickest way in is `sh_load()`. It puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click.
 
 ```r
-sh_load()                       # lists the tables it can load
-sh_load(c("lahs", "sales"))     # loads those two as `lahs` and `sales`
-sh_load("all")                  # loads every table
-View(sales)
+sh_load()                                   # lists the tables it can load
+sh_load(c("lahs", "supply", "sales"))       # loads these three as `lahs`, `supply` and `sales`
+sh_load("all")                              # or every table
 ```
 
-The examples below use LAHS for Right to Buy sales and waiting lists, the affordable housing supply data for homes completed by councils, and the Regulator's returns for housing association rents.
+The examples below start from loaded tables: `lahs` for Right to Buy sales and waiting lists, `supply` for homes completed by councils and `rsh` for housing association rents. Once you know which measures you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
+
 
 Examples
 ------
 
-**Right to Buy sales in England since 1980.** The package fetches every council's sales, adds them up and draws the chart.
+**Right to Buy sales in England since 1980.** Load the tables, add up every council's sales and draw the chart.
 
 ```r
 library(socialhousingR)
+library(dplyr)
 
-rtb <- sh_lahs("rtb_sales")
-england <- sh_totals(rtb)
+sh_load(c("lahs", "supply", "rsh"))   # three tables appear in your workspace
+
+england <- sh_totals(lahs, measure = "rtb_sales")
 sh_plot(england)
 ```
 
@@ -71,8 +73,6 @@ sh_plot(england)
 `england` has a row for every year from 1980-81. The table below shows only six of them, picked with the lines under here. Every table also has `year_start` and `year_end` as numbers, for sorting and filtering.
 
 ```r
-library(dplyr)
-
 england %>%
   filter(year %in% c("1982-83", "1990-91", "2000-01", "2010-11", "2020-21", "2024-25")) %>%
   select(year, rtb_sales, authorities)
@@ -90,8 +90,7 @@ england %>%
 **Households on council waiting lists by region.**
 
 ```r
-waiting_lists <- sh_lahs("waiting list")
-regions <- sh_totals(waiting_lists, by = "region")
+regions <- sh_totals(lahs, measure = "waiting_list", by = "region")
 sh_plot(regions)
 ```
 
@@ -123,8 +122,7 @@ regions %>%
 **A map by local authority.** Average weekly social rent charged by housing associations in 2025-26, with the default colours, blue for the lowest through white to red for the highest. Give your own with `colours = c("navy", "gold")`, or `colours = "viridis"` for a colour-blind-safe scale. `sh_rsh()` reads the Regulator of Social Housing's data, and that covers housing associations only. `ha_social_rent_net` is the net rent on general needs homes let at social rent. Affordable Rent is a separate measure, `ha_affordable_rent_gross`. It is only published gross, with service charges included. Council rents are in `sh_rents()`.
 
 ```r
-ha_rent <- sh_rsh("ha_social_rent_net")     # housing association social rent, general needs
-sh_map(ha_rent)
+sh_map(rsh, measure = "ha_social_rent_net")     # housing association social rent, general needs
 ```
 
 <img src="/images/ha-rent-map.svg" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
@@ -132,7 +130,7 @@ sh_map(ha_rent)
 The five highest and five lowest of the 296 local authorities on the map come from the same table.
 
 ```r
-latest <- ha_rent %>%
+latest <- rsh %>%
   filter(year == "2025-26") %>%
   select(la_name, ha_social_rent_net)
 
@@ -148,21 +146,23 @@ slice_min(latest, ha_social_rent_net, n = 5)
 | Wokingham | 165.85 | Northumberland | 96.09 |
 | Hammersmith and Fulham | 165.73 | Rochdale | 96.83 |
 
-**Two sources on one chart.** Everything the package returns is an ordinary table, so it goes straight into `dplyr` and `ggplot2`. This sets council homes sold under Right to Buy against the affordable homes councils completed, from 1991-92, the first year of the supply figures. Completed homes include acquisitions as well as new build.
+**Two tables on one chart.** The loaded tables are ordinary tables, so they go straight into `dplyr` and `ggplot2`. This sets council homes sold under Right to Buy against the affordable homes councils completed, from 1991-92, the first year of the supply figures. Completed homes include acquisitions as well as new build.
 
 ```r
-library(dplyr)
 library(ggplot2)
 
 # Council homes sold under Right to Buy, England, by year
-sold <- sh_lahs("rtb_sales") %>%
-  sh_totals() %>%
-  transmute(year_start, homes = rtb_sales, series = "Sold under Right to Buy")
+sold <- lahs %>%
+  group_by(year_start) %>%
+  summarise(homes = sum(rtb_sales, na.rm = TRUE)) %>%
+  mutate(series = "Sold under Right to Buy")
 
 # Affordable homes completed by councils, England, by year
-built <- sh_supply(landlord = "local_authority", by = "none") %>%
-  sh_totals() %>%
-  transmute(year_start, homes = value, series = "Completed by councils")
+built <- supply %>%
+  filter(landlord == "local_authority", activity == "completions") %>%
+  group_by(year_start) %>%
+  summarise(homes = sum(value)) %>%
+  mutate(series = "Completed by councils")
 
 # Both series on one chart
 chart <- bind_rows(sold, built) %>%
@@ -183,9 +183,9 @@ chart
 **Choosing places.** Names can be typed loosely, and a minus sign leaves places out.
 
 ```r
-sh_plot(waiting_lists, la = c("Hackney", "Islington"))
-sh_areas(waiting_lists, region = "London", la = -c("Hackney", "Islington"))
-sh_map(ha_rent, region = "London")
+sh_plot(lahs, measure = "waiting_list", la = c("Hackney", "Islington"))
+sh_areas(lahs, region = "London", la = -c("Hackney", "Islington"))
+sh_map(rsh, measure = "ha_social_rent_net", region = "London")
 sh_find("empty homes")     # search for anything else in plain words
 ```
 
