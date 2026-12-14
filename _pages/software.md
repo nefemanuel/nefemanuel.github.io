@@ -348,6 +348,11 @@ Sources, in alphabetical order:
 
 `?sh_worked_examples` in the package has all eleven, each with its source and code.
 
+Worksheet
+------
+
+A [worksheet](/files/socialhousingR-worksheet.html) takes about an hour and goes from loading a table to fixed effects and multilevel models, with a short task at the end of each part. It asks one question throughout: do places that build more social rent homes have shorter waiting lists? `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
+
 Status
 ------
 
