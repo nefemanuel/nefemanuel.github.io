@@ -50,7 +50,7 @@ sh_load(c("lahs", "supply", "sales"))       # loads these three as `lahs`, `supp
 sh_load("all")                              # or every table
 ```
 
-The examples below start from loaded tables: `lahs` for Right to Buy sales and waiting lists, `supply` for homes completed by councils and `rsh` for housing association rents. Once you know which measures you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
+The examples below start from loaded tables: `lahs` for Right to Buy sales and waiting lists, `supply` for homes completed by councils, `rsh` and `rents` for rents, `hbt` for homes by tenure and `finance` for council housing finance. Open any of them first to see what there is to chart. Once you know which measures you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
 
 
 Examples
@@ -62,7 +62,7 @@ Examples
 library(socialhousingR)
 library(dplyr)
 
-sh_load(c("lahs", "supply", "rsh"))   # three tables appear in your workspace
+sh_load(c("lahs", "supply", "rsh", "hbt", "rents", "finance"))   # six tables appear in your workspace
 
 england <- sh_totals(lahs, measure = "rtb_sales")
 sh_plot(england)
@@ -180,6 +180,48 @@ chart
 
 <img src="/images/rtb-sold-and-built.svg" alt="Line chart of council homes sold under Right to Buy and affordable homes completed by councils in England, 1991-92 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
 
+**Homes by tenure since 1961.** `hbt` is the national series of homes by tenure, one row for each tenure and date.
+
+```r
+tenure <- hbt %>%
+  filter(measure != "all_dwellings", period_end >= as.Date("1961-01-01")) %>%
+  mutate(tenure = recode(measure,
+                         owner_occupied = "Owner occupied", private_rented = "Private rented",
+                         local_authority = "Council", housing_association = "Housing association",
+                         other_public_sector = "Other public sector"))
+
+ggplot(tenure, aes(period_end, value / 1e6, colour = tenure)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Homes by tenure, England", x = NULL, y = "Million homes", colour = NULL,
+       caption = "Source: MHCLG, live table 104.") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+<img src="/images/tenure-england.svg" alt="Line chart of homes in England by tenure, 1961 to 2025: owner occupied, private rented, council, housing association and other public sector" style="width: 100%; max-width: 720px; height: auto;">
+
+**Council and housing association rents.** `rents` has the average weekly rent in each district for both kinds of landlord, to 2022-23.
+
+```r
+rents %>%
+  filter(la_name %in% c("Hackney", "Islington"), year == "2022-23") %>%
+  select(la_name, landlord, value)
+#> Hackney     local_authority       107.67
+#> Hackney     housing_association   128.57
+#> Islington   local_authority       127.91
+#> Islington   housing_association   136.13
+```
+
+**Spending on temporary accommodation.** `finance` has council housing spending, income and capital in thousands of pounds, with the measure named in the `measure` column. `unique(finance$measure)` lists them.
+
+```r
+ta <- sh_totals(finance, measure = "ta_gross") %>%
+  filter(year_start <= 2024)
+sh_plot(ta)
+```
+
+<img src="/images/ta-spend-england.svg" alt="Line chart of gross spending on temporary accommodation by councils in England, 2008-09 to 2024-25, in thousands of pounds" style="width: 100%; max-width: 720px; height: auto;">
+
 **Choosing places.** Names can be typed loosely, and a minus sign leaves places out.
 
 ```r
@@ -205,24 +247,27 @@ Published figures reproduced
 
 The package reproduces figures published by MHCLG, Shelter, the National Audit Office and academic work. Five of them, each a different kind of calculation and each matched to its published figure, with the code.
 
+```r
+sh_load(c("lahs", "sales", "rtb", "hbt", "finance"))
+```
+
 **1. 1.34 million households on council waiting lists at 31 March 2025 (MHCLG, 2025).**
 
 ```r
-library(dplyr)
-
-sh_lahs("waiting_list", years = 2024) %>%
-  sh_totals() %>%
-  select(year, waiting_list)
-#> 2024-25   1,340,527
+lahs %>%
+  filter(year == "2024-25") %>%
+  summarise(waiting_list = sum(waiting_list, na.rm = TRUE))
+#> 1,340,527
 ```
 
 **2. Right to Buy sales "peaked at 167,000 in 1982/83" (Tunstall, 2020).**
 
 ```r
-council_sales <- sh_sales(landlord = "local_authority", type = "sale")
-rtb <- council_sales %>% filter(disposal_scheme == "Right to Buy")
+council_sales <- sales %>%
+  filter(landlord == "local_authority", disposal_type == "sale")
 
-rtb %>%
+council_sales %>%
+  filter(disposal_scheme == "Right to Buy") %>%
   group_by(year) %>%
   summarise(sold = sum(value)) %>%
   slice_max(sold, n = 1)
@@ -232,10 +277,8 @@ rtb %>%
 **3. "Between 1980/81 and 2017/18, 1.9 million council homes and 0.1 million housing association homes were bought in England" (Tunstall, 2020).** The council figure matches every kind of council sale. Right to Buy alone gives 1.84 million. The housing association figure matches sales to sitting tenants. All housing association sales come to 0.24 million.
 
 ```r
-sold <- sh_sales(type = "sale") %>%
-  filter(year_start %in% 1980:2017)
-
-sold %>%
+sales %>%
+  filter(disposal_type == "sale", year_start %in% 1980:2017) %>%
   group_by(landlord) %>%
   summarise(all_sales = sum(value),
             to_sitting_tenants = sum(value[disposal_group == "Sales to sitting tenants"]),
@@ -250,10 +293,10 @@ sold %>%
 ```r
 rtb %>%
   filter(year_start %in% 1980:2013) %>%
-  summarise(bought = sum(value))
+  summarise(bought = sum(rtb_sales, na.rm = TRUE))
 #> 1,793,166
 
-sh_hbt() %>%                                  # homes by tenure, England
+hbt %>%
   filter(measure == "local_authority",
          format(period_end, "%Y") %in% c("1980", "2014")) %>%
   select(period_end, value)
@@ -264,8 +307,9 @@ sh_hbt() %>%                                  # homes by tenure, England
 **5. 2.13 billion pounds spent on temporary accommodation in 2023-24 (National Audit Office, 2025).**
 
 ```r
-sh_housing_finance("ta_gross", authorities = "all", years = 2023) %>%
-  summarise(thousand_pounds = sum(value))
+finance %>%
+  filter(measure == "ta_gross", year == "2023-24") %>%
+  summarise(thousand_pounds = sum(value, na.rm = TRUE))
 #> 2,127,183
 ```
 
