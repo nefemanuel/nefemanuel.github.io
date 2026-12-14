@@ -131,7 +131,7 @@ regions %>%
 sh_map(rsh, measure = "ha_social_rent_net")     # housing association social rent, general needs
 ```
 
-<img src="/images/ha-rent-map.svg" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
+<img src="/images/ha-rent-map.png" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
 
 The five highest and five lowest of the 296 local authorities on the map come from the same table.
 
@@ -167,7 +167,7 @@ sh_map(change, value = "change", region = "London") +
        subtitle = "1 April 2010 to 1 April 2025", fill = "% change")
 ```
 
-<img src="/images/ha-homes-change-london.svg" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
+<img src="/images/ha-homes-change-london.png" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
 
 **Two tables on one chart.** The loaded tables are ordinary tables, so they go straight into `dplyr` and `ggplot2`. This sets council homes sold under Right to Buy against the affordable homes councils completed, from 1991-92, the first year of the supply figures. Completed homes include acquisitions as well as new build.
 
@@ -222,7 +222,7 @@ ggplot(tenure, aes(period_end, value / 1e6, colour = tenure)) +
   theme(legend.position = "bottom")
 ```
 
-<img src="/images/tenure-england.svg" alt="Line chart of homes in England by tenure, 1961 to 2025: owner occupied, private rented, council, housing association and other public sector" style="width: 100%; max-width: 720px; height: auto;">
+<img src="/images/tenure-england.png" alt="Line chart of homes in England by tenure, 1961 to 2025: owner occupied, private rented, council, housing association and other public sector" style="width: 100%; max-width: 720px; height: auto;">
 
 **Council and housing association rents.** `rents` has the average weekly rent in each district for both kinds of landlord, to 2022-23, in the pounds of each year.
 
