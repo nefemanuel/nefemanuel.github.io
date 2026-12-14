@@ -395,20 +395,18 @@ study with socialhousingR</h1>
 
 <div id="TOC">
 <ul>
-<li><a href="#scene-1.-annas-question" id="toc-scene-1.-annas-question">Scene 1. Anna’s question</a></li>
-<li><a href="#scene-2.-one-table-for-the-analysis" id="toc-scene-2.-one-table-for-the-analysis">Scene 2. One table for the
-analysis</a></li>
-<li><a href="#scene-3.-what-the-figures-look-like" id="toc-scene-3.-what-the-figures-look-like">Scene 3. What the figures
-look like</a></li>
-<li><a href="#scene-4.-pictures" id="toc-scene-4.-pictures">Scene 4.
-Pictures</a></li>
-<li><a href="#scene-5.-bobs-test" id="toc-scene-5.-bobs-test">Scene 5.
-Bob’s test</a></li>
-<li><a href="#scene-6.-olus-objection" id="toc-scene-6.-olus-objection">Scene 6. Olu’s objection</a></li>
-<li><a href="#scene-7.-the-councils-are-not-all-alike" id="toc-scene-7.-the-councils-are-not-all-alike">Scene 7. The councils
-are not all alike</a></li>
-<li><a href="#scene-8.-what-anna-tells-the-councillor" id="toc-scene-8.-what-anna-tells-the-councillor">Scene 8. What Anna
-tells the councillor</a></li>
+<li><a href="#scenario-1.-annas-question" id="toc-scenario-1.-annas-question">Scenario 1. Anna’s question</a></li>
+<li><a href="#scenario-2.-one-table-for-the-analysis" id="toc-scenario-2.-one-table-for-the-analysis">Scenario 2. One table
+for the analysis</a></li>
+<li><a href="#scenario-3.-what-the-figures-look-like" id="toc-scenario-3.-what-the-figures-look-like">Scenario 3. What the
+figures look like</a></li>
+<li><a href="#scenario-4.-pictures" id="toc-scenario-4.-pictures">Scenario 4. Pictures</a></li>
+<li><a href="#scenario-5.-bobs-test" id="toc-scenario-5.-bobs-test">Scenario 5. Bob’s test</a></li>
+<li><a href="#scenario-6.-olus-objection" id="toc-scenario-6.-olus-objection">Scenario 6. Olu’s objection</a></li>
+<li><a href="#scenario-7.-the-councils-are-not-all-alike" id="toc-scenario-7.-the-councils-are-not-all-alike">Scenario 7. The
+councils are not all alike</a></li>
+<li><a href="#scenario-8.-what-anna-tells-the-councillor" id="toc-scenario-8.-what-anna-tells-the-councillor">Scenario 8. What
+Anna tells the councillor</a></li>
 <li><a href="#tests-and-packages-used" id="toc-tests-and-packages-used">Tests and packages used</a></li>
 <li><a href="#references" id="toc-references">References</a></li>
 <li><a href="#answers" id="toc-answers">Answers</a></li>
@@ -417,15 +415,15 @@ tells the councillor</a></li>
 
 <p>This is a worked case study. It follows one question from a first
 look at the data to fixed effects and multilevel models, and takes about
-an hour. Each scene ends with a task for you. Answers are at the
+an hour. Each scenario ends with a task for you. Answers are at the
 bottom.</p>
 <p>The people in it are made up. The data and every result are real.</p>
 <p>You will need R, an internet connection for the first run, and these
 packages.</p>
 <pre class="r"><code>install.packages(c(&quot;remotes&quot;, &quot;dplyr&quot;, &quot;ggplot2&quot;, &quot;plm&quot;, &quot;lmtest&quot;, &quot;lme4&quot;))
 remotes::install_github(&quot;nefemanuel/socialhousingR&quot;, upgrade = &quot;never&quot;)</code></pre>
-<div id="scene-1.-annas-question" class="section level1">
-<h1>Scene 1. Anna’s question</h1>
+<div id="scenario-1.-annas-question" class="section level1">
+<h1>Scenario 1. Anna’s question</h1>
 <p>Anna leads a housing research team. A councillor has asked her a
 plain question before a budget meeting.</p>
 <blockquote>
@@ -494,8 +492,8 @@ searches them in plain words.</p>
 <p><strong>Your turn 1.</strong> Use <code>sh_find()</code> to find the
 column that counts empty council homes. What is it called?</p>
 </div>
-<div id="scene-2.-one-table-for-the-analysis" class="section level1">
-<h1>Scene 2. One table for the analysis</h1>
+<div id="scenario-2.-one-table-for-the-analysis" class="section level1">
+<h1>Scenario 2. One table for the analysis</h1>
 <p>Bob wants to start modelling. Olu points out that the three tables
 first have to become one, with a row for each council and year.</p>
 <p>Council homes and the waiting list are columns of <code>lahs</code>.
@@ -558,8 +556,8 @@ homes.</p>
 <p><strong>Your turn 2.</strong> Two rows have no waiting list figure.
 Which councils and years are they?</p>
 </div>
-<div id="scene-3.-what-the-figures-look-like" class="section level1">
-<h1>Scene 3. What the figures look like</h1>
+<div id="scenario-3.-what-the-figures-look-like" class="section level1">
+<h1>Scenario 3. What the figures look like</h1>
 <p>Anna asks for the basics before any model.</p>
 <pre class="r"><code>panel %&gt;%
   select(social_homes, waiting_per_100, built_per_1000) %&gt;%
@@ -607,7 +605,7 @@ is a change of rules and not a change in need.</li>
 <li>Building of social rent homes fell over the same years, as funding
 moved to Affordable Rent.</li>
 </ul>
-<p>Keep both in mind. They come back in Scene 6.</p>
+<p>Keep both in mind. They come back in Scenario 6.</p>
 <p>The latest year on its own is used several times from here on.</p>
 <pre class="r"><code>latest &lt;- filter(panel, year == &quot;2024-25&quot;)</code></pre>
 <p><code>sh_totals()</code> adds councils up to regions. Give it the
@@ -633,8 +631,8 @@ measures you want.</p>
 <p><strong>Your turn 3.</strong> Which five councils had the most
 households waiting per 100 social homes in 2024-25?</p>
 </div>
-<div id="scene-4.-pictures" class="section level1">
-<h1>Scene 4. Pictures</h1>
+<div id="scenario-4.-pictures" class="section level1">
+<h1>Scenario 4. Pictures</h1>
 <p>A histogram shows the shape of one variable.</p>
 <pre class="r"><code>ggplot(panel, aes(waiting_per_100)) +
   geom_histogram(binwidth = 5, fill = &quot;#0072B2&quot;, colour = &quot;white&quot;) +
@@ -666,8 +664,8 @@ ggsave(&quot;waiting_and_building.pdf&quot;, width = 8, height = 5.2)</code></pr
 <p><strong>Your turn 4.</strong> Draw the waiting list over time for
 your own council and two of its neighbours.</p>
 </div>
-<div id="scene-5.-bobs-test" class="section level1">
-<h1>Scene 5. Bob’s test</h1>
+<div id="scenario-5.-bobs-test" class="section level1">
+<h1>Scenario 5. Bob’s test</h1>
 <p>Bob asks for a number to go with the picture. A correlation test does
 that. Pearson’s correlation measures a straight-line relationship, and
 Spearman’s rank correlation does the same on ranks, so it is not thrown
@@ -735,15 +733,15 @@ think of two things left out.</p>
 <ul>
 <li><strong>Places differ.</strong> Councils with high need may both
 build more and have longer lists, every year.</li>
-<li><strong>Years differ.</strong> Scene 3 showed lists and building
+<li><strong>Years differ.</strong> Scenario 3 showed lists and building
 both falling after 2011-12, across the country, for separate
 reasons.</li>
 </ul>
 <p><strong>Your turn 5.</strong> Fit the pooled model for 2015-16
 onwards only. What happens to the slope?</p>
 </div>
-<div id="scene-6.-olus-objection" class="section level1">
-<h1>Scene 6. Olu’s objection</h1>
+<div id="scenario-6.-olus-objection" class="section level1">
+<h1>Scenario 6. Olu’s objection</h1>
 <p>Olu proposes a fixed effects model. It gives each council its own
 starting level, so the slope is estimated only from changes within a
 council over time. Anything about a place that does not change, such as
@@ -788,7 +786,7 @@ out either never changes within a council, or is unrelated to building.
 Something that changes over time and moves with building would still
 bias the slope.</p>
 </blockquote>
-<p>Anna remembers the two things she spotted in Scene 3. Lists fell
+<p>Anna remembers the two things she spotted in Scenario 3. Lists fell
 everywhere after the Localism Act, and building fell everywhere when
 funding changed. Those are exactly the kind of thing the assumption
 rules out. She asks for a level for each year as well, so that anything
@@ -833,8 +831,8 @@ building to the two-way model with <code>plm::lag(built_per_1000)</code>
 inside the <code>plm()</code> formula. Is the lagged slope different
 from zero?</p>
 </div>
-<div id="scene-7.-the-councils-are-not-all-alike" class="section level1">
-<h1>Scene 7. The councils are not all alike</h1>
+<div id="scenario-7.-the-councils-are-not-all-alike" class="section level1">
+<h1>Scenario 7. The councils are not all alike</h1>
 <p>Bob has one more objection. Fixed effects throw away every comparison
 between councils and treat the 296 levels as nuisance. He would like to
 know how much councils vary, and whether they all followed the same
@@ -855,9 +853,9 @@ phtest(fe_council, re_council)
 <p>The p-value is 0.94, so the test does not detect a difference between
 the two slopes. Bob takes that as a green light. Olu is more careful. A
 test that finds nothing has not shown there is nothing. Both models here
-leave out the years, and both give the same slope of 0.71 that Scene 6
-showed to be misleading. So the question stays open, and there is a
-better check than this test at the end of the scene.</p>
+leave out the years, and both give the same slope of 0.71 that Scenario
+6 showed to be misleading. So the question stays open, and there is a
+better check than this test at the end of the scenario.</p>
 <p>Olu then plots a sample of councils and they all see the same
 thing.</p>
 <pre class="r"><code>set.seed(1)
@@ -934,7 +932,8 @@ about, now with a number on it.</p>
 levels and trends come from a normal distribution, and they are
 unrelated to the predictors. The Hausman test did not detect a breach of
 the second part, but it is a weak test here. The within-between model at
-the end of this scene checks it directly, and does not depend on it.</p>
+the end of this scenario checks it directly, and does not depend on
+it.</p>
 </blockquote>
 <p>The slope on building is 0.43 in this model, a long way from the 0.05
 of the two-way fixed effects model. Olu sees why. A straight line
@@ -966,9 +965,9 @@ summary(within_between)$coefficients[c(&quot;built_within&quot;, &quot;built_mea
 years. Its slope is 0.05, the fixed effects answer again.
 <code>built_mean</code> compares councils that build a lot on average
 with councils that build little. Its slope is 0.73, so places that build
-more do tend to have longer lists. That is Olu’s point from Scene 1. It
-is a difference between places, most likely need driving both, and not
-something building does.</p>
+more do tend to have longer lists. That is Olu’s point from Scenario 1.
+It is a difference between places, most likely need driving both, and
+not something building does.</p>
 <p>Are the two slopes really different? Put the yearly figure and the
 council average in the same model. The slope on the average is then the
 between slope minus the within slope.</p>
@@ -987,8 +986,8 @@ do not read the between slope as an effect.</p>
 to the model with a level for each year. Does the slope on building
 change much?</p>
 </div>
-<div id="scene-8.-what-anna-tells-the-councillor" class="section level1">
-<h1>Scene 8. What Anna tells the councillor</h1>
+<div id="scenario-8.-what-anna-tells-the-councillor" class="section level1">
+<h1>Scenario 8. What Anna tells the councillor</h1>
 <table>
 <colgroup>
 <col width="30%" />
