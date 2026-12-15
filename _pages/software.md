@@ -9,8 +9,11 @@ redirect_from:
 
 socialhousingR
 ======
+Getting into the study of social housing can feel daunting when it means downloading what seem like hundreds of spreadsheets from across GOV.UK. So, here's an R package that pulls together the official statistics on social housing in England. It finds the current files on GOV.UK, downloads them and returns tidy tables with one row per local authority per year. That means no spreadsheets to download or clean by hand (though feel free to rejig them however you see fit).
 
-An R package for official statistics on social housing in England. It finds the current files on GOV.UK, downloads them and returns tidy tables with one row per local authority per year, so there are no spreadsheets to download or clean by hand.
+The package should make it easy for researchers new to R to run descriptives, plots and maps, with worked examples and a step-by-step worksheet to get you started. And, I hope, it proves useful enough to encourage prospective (and current) researchers to take up the study of social housing (at least from a quantitative angle).
+
+I should say up front that this is very much experimental/still in beta. While I've tested it over and over, the function names and outputs may still change, and figures should always be checked against the published source before you rely on them.
 
 The code is on GitHub at [nefemanuel/socialhousingR](https://github.com/nefemanuel/socialhousingR).
 
@@ -392,9 +395,11 @@ Sources, in alphabetical order:
 Worksheet
 ------
 
-A [case study worksheet](/files/socialhousingR-worksheet.html) takes about an hour and goes from loading a table to fixed effects and multilevel models. A research lead asks whether councils that build more social rent homes have shorter waiting lists, and her two analysts disagree. Each scenario tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
+If you'd like to play around with the data and apply some data analysis to a worked example, here's a [case study worksheet](/files/socialhousingR-worksheet.html) which takes about an hour (maybe more, maybe less) and goes from loading a table to fixed effects and multilevel models. 
+
+The entire premise is based on a research lead who whether councils that build more social rent homes have shorter waiting lists with two analysts who have diverging opinions on an approach. Each scenario tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are all listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
 
 Status
 ------
 
-The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or email me.
+The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong or you would like to make suggestions, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or drop me an email!
