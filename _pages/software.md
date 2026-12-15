@@ -38,7 +38,7 @@ The package reads the official published tables. Each has its own function, and 
 | Affordable housing supply | New affordable homes, 1991-92 onwards | `sh_supply()` |
 | Regulator of Social Housing returns | Housing association stock and rents, 2017 onwards | `sh_rsh("")` |
 | CORE lettings | New social lettings, England, 1995-96 onwards | `sh_core("")` |
-| Revenue and capital outturn | Council housing finance, 2000-01 onwards | `sh_housing_finance()` |
+| Revenue and capital outturn | Council housing finance: capital from 2000-01, spending from 2007-08, Housing Revenue Account from 2012-13 | `sh_housing_finance()` |
 
 An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS measure, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
 
@@ -48,6 +48,8 @@ How to load
 `sh_load()` puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click.
 
 ```r
+library(socialhousingR)
+
 sh_load()                                   # lists the tables it can load
 sh_load("all")                              # loads every table
 ```
@@ -302,7 +304,7 @@ What it covers
 * Council housing by local authority from 1978-79, from the Local Authority Housing Statistics. This includes stock, empty homes, waiting lists, lettings, evictions and sales.
 * Housing association stock, rents, sales and empty homes from the Regulator of Social Housing, by area and by landlord.
 * New affordable homes, and sales and demolitions by scheme.
-* Local authority housing spending, income and capital from 2000-01.
+* Local authority housing finance: capital from 2000-01, spending from 2007-08 and the Housing Revenue Account from 2012-13.
 * New lettings from CORE and the national series in the housing live tables.
 
 It also puts every year on consistent council boundaries, works out totals and rates such as the vacancy rate, and says where each figure came from and how to cite it.
