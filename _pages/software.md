@@ -9,11 +9,8 @@ redirect_from:
 
 socialhousingR
 ======
-Getting into the study of social housing can feel daunting when it means downloading what seem like hundreds of spreadsheets from across GOV.UK. So, here's an R package that pulls together the official statistics on social housing in England. It finds the current files on GOV.UK, downloads them and returns tidy tables with one row per local authority per year. That means no spreadsheets to download or clean by hand (though feel free to rejig them however you see fit).
 
-The package should make it easy for researchers new to R to run descriptives, plots and maps, with worked examples and a step-by-step worksheet to get you started. And, I hope, it proves useful enough to encourage prospective (and current) researchers to take up the study of social housing (at least from a quantitative angle).
-
-I should say up front that this is very much experimental/still in beta. While I've tested it over and over, the function names and outputs may still change, and figures should always be checked against the published source before you rely on them.
+An R package for official statistics on social housing in England. It finds the current files on GOV.UK, downloads them and returns tidy tables with one row per local authority per year, so there are no spreadsheets to download or clean by hand.
 
 The code is on GitHub at [nefemanuel/socialhousingR](https://github.com/nefemanuel/socialhousingR).
 
@@ -75,6 +72,14 @@ Examples
 ```r
 england <- sh_totals(lahs, measure = "rtb_sales")
 sh_plot(england)
+
+# or by hand from the loaded table
+lahs %>%
+  filter(year_start >= 1980) %>%
+  group_by(year_start) %>%
+  summarise(rtb_sales = sum(rtb_sales, na.rm = TRUE)) %>%
+  ggplot(aes(year_start, rtb_sales)) +
+  geom_line()
 ```
 
 <img src="/images/rtb-sales-england.svg" alt="Right to Buy sales in England by year, 1980-81 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
@@ -101,6 +106,15 @@ england %>%
 ```r
 regions <- sh_totals(lahs, measure = "waiting_list", by = "region")
 sh_plot(regions)
+
+# or by hand from the loaded table, with each council's region looked up
+lahs %>%
+  filter(year_start >= 1986) %>%
+  left_join(select(sh_la_lookup(), la_code, region_name), by = "la_code") %>%
+  group_by(region_name, year_start) %>%
+  summarise(waiting_list = sum(waiting_list, na.rm = TRUE)) %>%
+  ggplot(aes(year_start, waiting_list, colour = region_name)) +
+  geom_line()
 ```
 
 <img src="/images/waiting-lists-regions.svg" alt="Households on council waiting lists by region, 1986-87 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
@@ -132,6 +146,12 @@ regions %>%
 
 ```r
 sh_map(rsh, measure = "ha_social_rent_net")     # housing association social rent, general needs
+
+# or by hand from the loaded table, joined to the council boundaries
+sh_boundaries() %>%
+  left_join(filter(rsh, year == "2025-26"), by = "la_code") %>%
+  ggplot() +
+  geom_sf(aes(fill = ha_social_rent_net))
 ```
 
 <img src="/images/ha-rent-map.png" alt="Map of average weekly housing association net rent by local authority, England, 2025-26" style="width: 100%; max-width: 620px; height: auto;">
@@ -247,6 +267,15 @@ ta <- sh_totals(finance, measure = "ta_gross") %>%
   sh_deflate()
 
 sh_plot(ta, value = "value_real")
+
+# or by hand from the loaded table
+finance %>%
+  filter(measure == "ta_gross", year_start <= 2024) %>%
+  group_by(year, year_start) %>%
+  summarise(value = sum(value, na.rm = TRUE)) %>%
+  sh_deflate() %>%
+  ggplot(aes(year_start, value_real)) +
+  geom_line()
 ```
 
 <img src="/images/ta-spend-england.svg" alt="Line chart of gross spending on temporary accommodation by councils in England, 2008-09 to 2024-25, in thousands of pounds at 2025-26 prices" style="width: 100%; max-width: 720px; height: auto;">
@@ -361,11 +390,9 @@ Sources, in alphabetical order:
 Worksheet
 ------
 
-If you'd like to play around with the data and apply some data analysis to a worked example, here's a [case study worksheet](/files/socialhousingR-worksheet.html) which takes about an hour (maybe more, maybe less) and goes from loading a table to fixed effects and multilevel models. 
-
-The entire premise is based on a research lead who whether councils that build more social rent homes have shorter waiting lists with two analysts who have diverging opinions on an approach. Each scenario tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are all listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
+A [case study worksheet](/files/socialhousingR-worksheet.html) takes about an hour and goes from loading a table to fixed effects and multilevel models. A research lead asks whether councils that build more social rent homes have shorter waiting lists, and her two analysts disagree. Each scenario tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
 
 Status
 ------
 
-The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong or you would like to make suggestions, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or drop me an email!
+The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or email me.
