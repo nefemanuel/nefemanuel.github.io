@@ -138,8 +138,8 @@ Twitter username (site.twitter.username), matching upstream behavior.
 {% if page.date %}
   <meta property="og:type" content="article">
 {% endif %}
-{% comment %} og:description comes from the page excerpt, or falls back to site.og_description; it is not emitted otherwise. {% endcomment %}
-{% if page.excerpt %}
+{% comment %} og:description is the page's description or excerpt, else the site's description. {% endcomment %}
+{% if seo_description %}
   <meta property="og:description" name="description" content="{{ seo_description }}">
 {% elsif site.og_description %}
   <meta property="og:description" name="description" content="{{ site.og_description }}">
