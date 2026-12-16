@@ -463,40 +463,41 @@ column for each variable.</p>
 <p>Open them before doing anything else. In RStudio, click a table in
 the Environment pane. Or use the lines below.</p>
 <pre class="r"><code>dim(lahs)
-#&gt; [1] 4440  615
+#&gt; [1] 4440  616
 names(lahs)[1:25]
 #&gt;  [1] &quot;nation&quot;                              &quot;la_code&quot;                            
-#&gt;  [3] &quot;la_name&quot;                             &quot;year&quot;                               
-#&gt;  [5] &quot;year_start&quot;                          &quot;year_end&quot;                           
-#&gt;  [7] &quot;period_start&quot;                        &quot;period_end&quot;                         
-#&gt;  [9] &quot;frequency&quot;                           &quot;status&quot;                             
-#&gt; [11] &quot;council_hra&quot;                         &quot;31_march_did_own_stock_outside_hra&quot; 
-#&gt; [13] &quot;council_stock&quot;                       &quot;other_public_stock&quot;                 
-#&gt; [15] &quot;council_stock_31_march&quot;              &quot;social_rent_stock&quot;                  
-#&gt; [17] &quot;affordable_rent_stock&quot;               &quot;total_stock_value_1999_prices&quot;      
-#&gt; [19] &quot;social_rent_stock_value_1999_prices&quot; &quot;demolitions&quot;                        
-#&gt; [21] &quot;conversions&quot;                         &quot;conversion_resulting_increase_homes&quot;
-#&gt; [23] &quot;conversion_resulting_decrease_homes&quot; &quot;new_builds&quot;                         
-#&gt; [25] &quot;acquisitions&quot;
+#&gt;  [3] &quot;la_name&quot;                             &quot;region&quot;                             
+#&gt;  [5] &quot;year&quot;                                &quot;year_start&quot;                         
+#&gt;  [7] &quot;year_end&quot;                            &quot;period_start&quot;                       
+#&gt;  [9] &quot;period_end&quot;                          &quot;frequency&quot;                          
+#&gt; [11] &quot;status&quot;                              &quot;council_hra&quot;                        
+#&gt; [13] &quot;31_march_did_own_stock_outside_hra&quot;  &quot;council_stock&quot;                      
+#&gt; [15] &quot;other_public_stock&quot;                  &quot;council_stock_31_march&quot;             
+#&gt; [17] &quot;social_rent_stock&quot;                   &quot;affordable_rent_stock&quot;              
+#&gt; [19] &quot;total_stock_value_1999_prices&quot;       &quot;social_rent_stock_value_1999_prices&quot;
+#&gt; [21] &quot;demolitions&quot;                         &quot;conversions&quot;                        
+#&gt; [23] &quot;conversion_resulting_increase_homes&quot; &quot;conversion_resulting_decrease_homes&quot;
+#&gt; [25] &quot;new_builds&quot;
 names(ha_homes)
-#&gt;  [1] &quot;nation&quot;       &quot;la_code&quot;      &quot;la_name&quot;      &quot;year&quot;         &quot;year_start&quot;  
-#&gt;  [6] &quot;year_end&quot;     &quot;period_start&quot; &quot;period_end&quot;   &quot;frequency&quot;    &quot;ha_homes&quot;
+#&gt;  [1] &quot;nation&quot;       &quot;la_code&quot;      &quot;la_name&quot;      &quot;region&quot;       &quot;year&quot;        
+#&gt;  [6] &quot;year_start&quot;   &quot;year_end&quot;     &quot;period_start&quot; &quot;period_end&quot;   &quot;frequency&quot;   
+#&gt; [11] &quot;ha_homes&quot;
 names(supply)[1:15]
 #&gt;  [1] &quot;nation&quot;                                  
 #&gt;  [2] &quot;la_code&quot;                                 
 #&gt;  [3] &quot;la_name&quot;                                 
-#&gt;  [4] &quot;year&quot;                                    
-#&gt;  [5] &quot;year_start&quot;                              
-#&gt;  [6] &quot;year_end&quot;                                
-#&gt;  [7] &quot;period_start&quot;                            
-#&gt;  [8] &quot;period_end&quot;                              
-#&gt;  [9] &quot;frequency&quot;                               
-#&gt; [10] &quot;completions_ha_affordable_home_ownership&quot;
-#&gt; [11] &quot;completions_ha_affordable_rent&quot;          
-#&gt; [12] &quot;completions_ha_first_homes&quot;              
-#&gt; [13] &quot;completions_ha_intermediate_rent&quot;        
-#&gt; [14] &quot;completions_ha_london_affordable_rent&quot;   
-#&gt; [15] &quot;completions_ha_shared_ownership&quot;</code></pre>
+#&gt;  [4] &quot;region&quot;                                  
+#&gt;  [5] &quot;year&quot;                                    
+#&gt;  [6] &quot;year_start&quot;                              
+#&gt;  [7] &quot;year_end&quot;                                
+#&gt;  [8] &quot;period_start&quot;                            
+#&gt;  [9] &quot;period_end&quot;                              
+#&gt; [10] &quot;frequency&quot;                               
+#&gt; [11] &quot;completions_ha_affordable_home_ownership&quot;
+#&gt; [12] &quot;completions_ha_affordable_rent&quot;          
+#&gt; [13] &quot;completions_ha_first_homes&quot;              
+#&gt; [14] &quot;completions_ha_intermediate_rent&quot;        
+#&gt; [15] &quot;completions_ha_london_affordable_rent&quot;</code></pre>
 <p><code>lahs</code> has more than 600 columns. <code>sh_find()</code>
 searches them in plain words.</p>
 <pre class="r"><code>sh_find(&quot;waiting list&quot;)
