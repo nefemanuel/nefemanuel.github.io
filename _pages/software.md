@@ -21,12 +21,15 @@ Install
 ------
 
 ```r
-install.packages("remotes") <- required for installing packages from GitHub
+install.packages("remotes")   # required for installing packages from GitHub
 remotes::install_github("nefemanuel/socialhousingR")
-#install.packages(tidyverse) <- ensure that tidyverse is installed if not already, it contains dplyr and ggplot which works alongside socialhousingR
 
-#You might be faced with this below, ensure the packages are the latest version or you can skip this altogether: 
+# install.packages("tidyverse")   # ensure that tidyverse is installed if not already, it contains dplyr and ggplot2 which work alongside socialhousingR
+```
 
+You might be faced with this below. Ensure the packages are the latest version (type `1`), or you can skip this altogether by pressing Enter:
+
+```text
 These packages have more recent versions available.
 It is recommended to update all of them.
 Which would you like to update?
@@ -42,8 +45,6 @@ Which would you like to update?
 9: curl     (8.0.0 -> 8.3.0) [CRAN]
 
 Enter one or more numbers, or an empty line to skip updates: 
-
-
 ```
 
 The tables it reads
@@ -491,7 +492,7 @@ The package is live at the time you are reading this. If something looks wrong o
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  var blocks = document.querySelectorAll("div.highlighter-rouge, figure.highlight");
+  var blocks = document.querySelectorAll("div.highlighter-rouge:not(.language-text):not(.language-plaintext), figure.highlight");
   Array.prototype.forEach.call(blocks, function (block) {
     var pre = block.querySelector("pre");
     if (!pre) { return; }
