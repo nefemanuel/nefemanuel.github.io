@@ -52,6 +52,7 @@ How to load
 
 ```r
 library(socialhousingR)
+library(tidyverse)
 
 sh_load()                                   # lists the tables it can load
 sh_load("all")                              # loads every table
@@ -60,10 +61,6 @@ sh_load("all")                              # loads every table
 The examples below start from seven loaded tables. Run this once, then open any table to see what there is to chart: `View(lahs)`, `names(rents)`, `unique(finance$measure)`.
 
 ```r
-library(socialhousingR)
-library(dplyr)
-library(ggplot2)
-
 sh_load(c("lahs", "supply", "rsh", "ha_homes", "hbt", "rents", "finance"))   # seven tables appear in your workspace
 ```
 
