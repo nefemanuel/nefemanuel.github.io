@@ -234,6 +234,16 @@ sh_map(change, value = "change", region = "London") +
 
 <img src="/images/ha-homes-change-london.png" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
 
+**A total or an average over several years.** Give `years` a run of years and `summarise` says what to do with them. `"total"` adds them up and `"average"` gives the yearly average. On a map each place is shaded by that one figure. On a chart each place gets a bar. Councils that have since merged are counted together, so the figures sit on today's boundaries. A rent or a rate can be averaged but not added. County Durham averaged 11,403 households on its list over these years and Darlington 1,625.
+
+```r
+sh_map(lahs, variable = "waiting_list", region = "North East", years = 2010:2024, summarise = "average")
+sh_map(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")
+sh_plot(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")   # a bar for each council
+```
+
+<img src="/images/waiting-list-average-north-east.svg" alt="Map of the North East shaded by the average number of households on council waiting lists, 2010-11 to 2024-25" style="width: 100%; max-width: 560px; height: auto;">
+
 **Two tables on one chart.** The loaded tables are ordinary tables, so they go straight into `dplyr` and `ggplot2`. This sets council homes sold under Right to Buy against the affordable homes councils completed, from 1991-92, the first year of the supply figures. Completed homes include acquisitions as well as new build.
 
 ```r
@@ -443,3 +453,34 @@ Status
 ------
 
 The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong or you would like to make suggestions, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or drop me an email!
+
+<style>
+.copy-code { display: block; margin: -0.9em 0 1.3em auto; padding: 0.2em 0.8em; font-size: 0.72em; font-family: inherit; color: #333; background: #f2f3f3; border: 1px solid #c9cdd0; border-radius: 4px; cursor: pointer; }
+.copy-code:hover, .copy-code:focus { background: #e3e6e8; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var blocks = document.querySelectorAll("div.highlighter-rouge, figure.highlight");
+  Array.prototype.forEach.call(blocks, function (block) {
+    var pre = block.querySelector("pre");
+    if (!pre) { return; }
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-code";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy the code above");
+    button.addEventListener("click", function () {
+      var text = pre.innerText.replace(/\n+$/, "");
+      var done = function () { button.textContent = "Copied"; setTimeout(function () { button.textContent = "Copy"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var area = document.createElement("textarea");
+        area.value = text; document.body.appendChild(area); area.select();
+        document.execCommand("copy"); document.body.removeChild(area); done();
+      }
+    });
+    block.insertAdjacentElement("afterend", button);
+  });
+});
+</script>
