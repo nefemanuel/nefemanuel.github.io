@@ -459,7 +459,11 @@ by activity, landlord and tenure, so
 by councils.</li>
 </ul>
 <p>All three have the same shape, a row for each council and year and a
-column for each variable.</p>
+column for each variable. Years are financial years, April to March.
+<code>year</code> is the label, such as “2012-13”, and
+<code>year_start</code> is the year it begins in as a number, so 2012
+means 2012-13. The models below need the year as a number, so they use
+<code>year_start</code>.</p>
 <p>Open them before doing anything else. In RStudio, click a table in
 the Environment pane. Or use the lines below.</p>
 <pre class="r"><code>dim(lahs)
