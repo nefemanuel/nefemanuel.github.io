@@ -21,8 +21,29 @@ Install
 ------
 
 ```r
-install.packages("remotes")
+install.packages("remotes") <- required for installing packages from GitHub
 remotes::install_github("nefemanuel/socialhousingR")
+#install.packages(tidyverse) <- ensure that tidyverse is installed if not already, it contains dplyr and ggplot which works alongside socialhousingR
+
+#You might be faced with this below, ensure the packages are the latest version or you can skip this altogether: 
+
+These packages have more recent versions available.
+It is recommended to update all of them.
+Which would you like to update?
+
+1: All                             
+2: CRAN packages only              
+3: None                            
+4: glue     (1.8.0 -> 1.8.1) [CRAN]
+5: cli      (3.6.3 -> 3.6.6) [CRAN]
+6: vctrs    (0.6.5 -> 0.7.4) [CRAN]
+7: magrittr (2.0.3 -> 2.0.5) [CRAN]
+8: tibble   (3.2.1 -> 3.3.1) [CRAN]
+9: curl     (8.0.0 -> 8.3.0) [CRAN]
+
+Enter one or more numbers, or an empty line to skip updates: 
+
+
 ```
 
 The tables it reads
@@ -54,14 +75,14 @@ How to load
 library(socialhousingR)
 library(tidyverse)
 
-sh_load()                                   # lists the tables it can load
-sh_load("all")                              # loads every table
+sh_load()  # lists the tables it can load
+sh_load("all")  # loads every table
 ```
 
 The examples below start from seven loaded tables. Run this once, then open any table to see what there is to chart: `View(lahs)`, `names(rents)`, `names(finance)`.
 
 ```r
-sh_load(c("lahs", "supply", "rsh", "ha_homes", "hbt", "rents", "finance"))   # seven tables appear in your workspace
+sh_load(c("lahs", "supply", "rsh", "ha_homes", "hbt", "rents", "finance"))  # seven tables appear in your workspace
 ```
 
 Once you know which variables you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
@@ -462,7 +483,7 @@ The entire premise is based on a research lead who whether councils that build m
 Status
 ------
 
-The package is experimental. Function names and outputs may still change, and figures should be checked against the published source before they are relied on. It covers England only. If something looks wrong or you would like to make suggestions, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or drop me an email!
+The package is live at the time you are reading this. If something looks wrong or you would like to make suggestions, please [open an issue](https://github.com/nefemanuel/socialhousingR/issues) or drop me an email!
 
 <style>
 .copy-code { display: block; margin: -0.9em 0 1.3em auto; padding: 0.2em 0.8em; font-size: 0.72em; font-family: inherit; color: #333; background: #f2f3f3; border: 1px solid #c9cdd0; border-radius: 4px; cursor: pointer; }
