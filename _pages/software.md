@@ -58,7 +58,7 @@ The package reads the official published tables. Each has its own function, and 
 | Live table 104 | Homes by tenure, England, 1801 onwards | `sh_hbt()` |
 | Live table 115 | Housing association homes by district, 1997 onwards | `sh_ha_homes()` |
 | Live tables 702 and 704 | Average weekly rents by district, council and housing association, to 2022-23 | `sh_rents()` joins the two |
-| Live tables 691 and 692 | Quarterly Right to Buy sales and receipts, to 2020-21 | `sh_rtb()` puts them beside the annual LAHS figures; `sh_rtb("quarterly")` gives them alone |
+| Live tables 691 and 692 | Right to Buy sales and receipts by quarter, 2006-07 to 2020-21. LAHS already has the sales by year from 1980-81, so these only add the quarters and the receipts | `sh_rtb()` gives a row for each council and year, with the yearly LAHS figures and the quarters side by side; `sh_rtb("quarterly")` gives a row for each quarter |
 | Social housing sales and demolitions | Sales by scheme, 1980-81 onwards | `sh_sales()` |
 | Affordable housing supply | New affordable homes, 1991-92 onwards | `sh_supply()` |
 | Regulator of Social Housing returns | Housing association stock and rents, 2017 onwards | `sh_rsh("")` |
