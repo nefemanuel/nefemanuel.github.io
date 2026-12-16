@@ -136,6 +136,7 @@ lahs %>%
   scale_y_continuous(labels = scales::comma) +
   labs(title = "Waiting list", x = "Financial year", y = "Households", colour = NULL,
        caption = "Households on housing register (or waiting list).\nSource: MHCLG, Local Authority Housing Statistics (cc1a).") +
+  guides(colour = guide_legend(ncol = 3)) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
         plot.title = element_text(face = "bold", size = 14),
@@ -273,28 +274,38 @@ inner_join(sold, built, by = "year") %>%
 
 <img src="/images/rtb-sold-and-built.svg" alt="Line chart of council homes sold under Right to Buy and affordable homes completed by councils in England, 1991-92 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
 
-**Homes by tenure since 1961.** `hbt` is the national series of homes by tenure, with a row for each date and a column for each tenure. A chart with a line for each tenure wants them stacked in one column, and `pivot_longer()` does that.
+**Homes by tenure since 1969.** `hbt` is the national series of homes by tenure, with a row for each year and a column for each tenure. Give `sh_plot()` several variables for one place and it draws a line for each. `smooth = TRUE` draws each line as a smooth curve through its figures and leaves the points off.
 
 ```r
-tenure <- hbt %>%
-  filter(period_end >= as.Date("1961-01-01")) %>%
-  select(period_end, "Owner occupied" = owner_occupied, "Private rented" = private_rented,
-         "Council" = local_authority, "Housing association" = housing_association,
-         "Other public sector" = other_public_sector) %>%
-  tidyr::pivot_longer(-period_end, names_to = "tenure", values_to = "homes", values_drop_na = TRUE)
+tenures <- c("owner_occupied", "private_rented", "local_authority", "housing_association", "other_public_sector")
 
-ggplot(tenure, aes(period_end, homes / 1e6, colour = tenure)) +
-  geom_line(linewidth = 1) +
-  scale_colour_manual(values = c("Owner occupied" = "#0072B2", "Private rented" = "#D55E00",
-                                 "Council" = "#009E73", "Housing association" = "#CC79A7",
-                                 "Other public sector" = "#999999")) +
-  labs(title = "Homes by tenure, England", x = NULL, y = "Million homes", colour = NULL,
-       caption = "Source: MHCLG, live table 104.") +
-  theme_minimal() +
-  theme(legend.position = "bottom")
+sh_plot(hbt, variable = tenures, years = 1969:2024, smooth = TRUE) +
+  labs(title = "Homes by tenure, England")
+
+# or by hand from the loaded table, with the tenures stacked into one column
+hbt %>%
+  filter(year_start >= 1969) %>%
+  select(year, "Owner occupied" = owner_occupied, "Private rented" = private_rented,
+         "Local authority" = local_authority, "Housing association" = housing_association,
+         "Other public sector" = other_public_sector) %>%
+  tidyr::pivot_longer(-year, names_to = "tenure", values_to = "homes", values_drop_na = TRUE) %>%
+  ggplot(aes(year, homes, colour = tenure, group = tenure)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(values = c("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00")) +
+  scale_x_discrete(breaks = c("1970-71", "1980-81", "1990-91", "2000-01", "2010-11", "2020-21")) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Homes by tenure, England", x = "Financial year", y = "Homes", colour = NULL,
+       caption = "Source: MHCLG, Live Table 104.") +
+  guides(colour = guide_legend(ncol = 3)) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold", size = 14),
+        plot.title.position = "plot", plot.caption.position = "plot",
+        plot.background = element_rect(fill = "white", colour = NA),
+        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5))
 ```
 
-<img src="/images/tenure-england.png" alt="Line chart of homes in England by tenure, 1961 to 2025: owner occupied, private rented, council, housing association and other public sector" style="width: 100%; max-width: 720px; height: auto;">
+<img src="/images/tenure-england.svg" alt="Line chart of homes in England by tenure, 1969-70 to 2024-25: owner occupied, private rented, local authority, housing association and other public sector" style="width: 100%; max-width: 720px; height: auto;">
 
 **Council and housing association rents.** `rents` has the average weekly rent in each district to 2022-23, in the pounds of each year, with a column for council homes and a column for housing association homes.
 
@@ -417,10 +428,10 @@ rtb %>%
 #> 1,793,166
 
 hbt %>%
-  filter(!is.na(local_authority), format(period_end, "%Y") %in% c("1980", "2014")) %>%
-  select(period_end, local_authority)
-#> 1980-12-31   5,119,000
-#> 2014-03-31   1,668,772
+  filter(year %in% c("1980-81", "2013-14")) %>%
+  select(year, local_authority)
+#> 1980-81   5,118,000
+#> 2013-14   1,668,772
 ```
 
 **5. 2.13 billion pounds spent on temporary accommodation in 2023-24 (National Audit Office, 2025).**
