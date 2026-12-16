@@ -234,8 +234,7 @@ sh_map(change, value = "change", region = "London") +
 
 <img src="/images/ha-homes-change-london.png" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
 
-**A total or an average over several years.** Give `years` a run of years and `summarise` says what to do with them. `"total"` adds them up and `"average"` gives the yearly average. On a map each place is shaded by that one figure. On a chart each place gets a bar. Councils that have since merged are counted together, so the figures sit on today's boundaries. A rent or a rate can be averaged but not added. County Durham averaged 11,403 households on its list over these years and Darlington 1,625.
-
+**A total or an average over several years.** Give `years` a run of years and `summarise` says what to do with them. `"total"` adds them up and `"average"` gives the yearly average (mean). On a map each place is shaded by that one figure. On a chart each place gets a bar. Councils that have since merged are counted together, so the figures sit on today's boundaries.
 ```r
 sh_map(lahs, variable = "waiting_list", region = "North East", years = 2010:2024, summarise = "average")
 sh_map(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")
