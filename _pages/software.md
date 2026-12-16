@@ -48,7 +48,7 @@ An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAH
 How to load
 ------
 
-`sh_load()` puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click. Every loaded table has the same shape, a row for each place and year and a column for each variable. In `supply` the columns are named by activity, landlord and tenure, for example `completions_la_social_rent`, and in `sales` by landlord and scheme, for example `la_rtb_sales`.
+`sh_load()` puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click. Every loaded table has the same shape, a row for each place and year and a column for each variable. Tables by local authority give each one's region in a `region` column after its name. In `supply` the columns are named by activity, landlord and tenure, for example `completions_la_social_rent`, and in `sales` by landlord and scheme, for example `la_rtb_sales`.
 
 ```r
 library(socialhousingR)
@@ -121,10 +121,9 @@ england %>%
 regions <- sh_totals(lahs, measure = "waiting_list", by = "region")
 sh_plot(regions)
 
-# or by hand from the loaded table, with each council's region looked up
+# or by hand from the loaded table, using its region column
 lahs %>%
   filter(year_start >= 1986) %>%
-  left_join(select(sh_la_lookup(), la_code, region = region_name), by = "la_code") %>%
   group_by(region, year) %>%
   summarise(waiting_list = sum(waiting_list, na.rm = TRUE)) %>%
   ggplot(aes(year, waiting_list, colour = region, group = region)) +
