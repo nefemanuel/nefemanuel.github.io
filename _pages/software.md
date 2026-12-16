@@ -411,7 +411,7 @@ The package reproduces figures published by MHCLG, Shelter, the National Audit O
 sh_load(c("lahs", "sales", "rtb", "hbt", "finance"))
 ```
 
-**1. 1.34 million households on council waiting lists at 31 March 2025 (MHCLG, 2025).**
+**1. "There were 1.34 million households on local authority housing registers" at 31 March 2025 (MHCLG, 2025).**
 
 ```r
 lahs %>%
@@ -458,7 +458,7 @@ hbt %>%
 #> 2013-14   1,668,772
 ```
 
-**5. 2.13 billion pounds spent on temporary accommodation in 2023-24 (National Audit Office, 2025).**
+**5. "£2.13 billion spent on temporary accommodation by local authorities in 2023-24" (National Audit Office, 2025).**
 
 ```r
 finance %>%
