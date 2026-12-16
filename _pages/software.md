@@ -43,7 +43,7 @@ The package reads the official published tables. Each has its own function, and 
 | CORE lettings | New social lettings, England, 1995-96 onwards | `sh_core("")` |
 | Revenue and capital outturn | Council housing finance: capital from 2000-01, spending from 2007-08, Housing Revenue Account from 2012-13 | `sh_housing_finance()` |
 
-An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS measure, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
+An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS variable, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
 
 How to load
 ------
@@ -64,7 +64,7 @@ The examples below start from seven loaded tables. Run this once, then open any 
 sh_load(c("lahs", "supply", "rsh", "ha_homes", "hbt", "rents", "finance"))   # seven tables appear in your workspace
 ```
 
-Once you know which measures you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
+Once you know which variables you want, each table's own function fetches just those, for example `sh_lahs(c("council stock", "waiting list"))`.
 
 Examples
 ------
@@ -72,7 +72,7 @@ Examples
 **Right to Buy sales in England since 1980.** Every council's sales, added up and charted.
 
 ```r
-england <- sh_totals(lahs, measure = "rtb_sales")
+england <- sh_totals(lahs, variable = "rtb_sales")
 sh_plot(england)
 
 # or by hand from the loaded table
@@ -118,7 +118,7 @@ england %>%
 **Households on council waiting lists by region.**
 
 ```r
-regions <- sh_totals(lahs, measure = "waiting_list", by = "region")
+regions <- sh_totals(lahs, variable = "waiting_list", by = "region")
 sh_plot(regions)
 
 # or by hand from the loaded table, using its region column
@@ -169,10 +169,10 @@ regions %>%
 | East Midlands | 120,956 | 84,013 | -31 |
 | North East | 86,919 | 63,211 | -27 |
 
-**A map by local authority.** Average weekly social rent charged by housing associations in 2025-26, with the default colours, blue for the lowest through white to red for the highest. Give your own with `colours = c("navy", "gold")`, or `colours = "viridis"` for a colour-blind-safe scale. `sh_rsh()` reads the Regulator of Social Housing's data, and that covers housing associations only. `ha_social_rent_net` is the net rent on general needs homes let at social rent. Affordable Rent is a separate measure, `ha_affordable_rent_gross`. It is only published gross, with service charges included. Council rents are in `sh_rents()`.
+**A map by local authority.** Average weekly social rent charged by housing associations in 2025-26, with the default colours, blue for the lowest through white to red for the highest. Give your own with `colours = c("navy", "gold")`, or `colours = "viridis"` for a colour-blind-safe scale. `sh_rsh()` reads the Regulator of Social Housing's data, and that covers housing associations only. `ha_social_rent_net` is the net rent on general needs homes let at social rent. Affordable Rent is a separate variable, `ha_affordable_rent_gross`. It is only published gross, with service charges included. Council rents are in `sh_rents()`.
 
 ```r
-sh_map(rsh, measure = "ha_social_rent_net")     # housing association social rent, general needs
+sh_map(rsh, variable = "ha_social_rent_net")     # housing association social rent, general needs
 
 # or by hand from the loaded table, joined to the council boundaries
 sh_boundaries() %>%
@@ -298,10 +298,10 @@ rents %>%
 #> Islington         127.91    136.13
 ```
 
-**Spending on temporary accommodation, in real terms.** `finance` has council housing spending, income and capital in thousands of pounds, with a column for each measure. `sh_notes(finance)` says what each one is. Money in the package is in cash terms, the pounds of the year it was spent. `sh_deflate()` adds a `value_real` column in the prices of the latest year, here 2025-26, using HM Treasury's [GDP deflator](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). Each cash figure is multiplied by the deflator index for 2025-26 and divided by the index for its own year. `sh_deflators()` shows the series and the release it came from. In cash terms this spending rose 3.7 times between 2008-09 and 2024-25. In real terms it rose 2.5 times.
+**Spending on temporary accommodation, in real terms.** `finance` has council housing spending, income and capital in thousands of pounds, with a column for each variable. `sh_notes(finance)` says what each one is. Money in the package is in cash terms, the pounds of the year it was spent. `sh_deflate()` adds a `value_real` column in the prices of the latest year, here 2025-26, using HM Treasury's [GDP deflator](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). Each cash figure is multiplied by the deflator index for 2025-26 and divided by the index for its own year. `sh_deflators()` shows the series and the release it came from. In cash terms this spending rose 3.7 times between 2008-09 and 2024-25. In real terms it rose 2.5 times.
 
 ```r
-ta <- sh_totals(finance, measure = "ta_gross") %>%
+ta <- sh_totals(finance, variable = "ta_gross") %>%
   filter(year_start <= 2024) %>%
   sh_deflate(value = "ta_gross")
 
@@ -331,19 +331,19 @@ finance %>%
 
 <img src="/images/ta-spend-england.svg" alt="Line chart of gross spending on temporary accommodation by councils in England, 2008-09 to 2024-25, in thousands of pounds at 2025-26 prices" style="width: 100%; max-width: 720px; height: auto;">
 
-**Choosing places.** `measure` is the name of the column to plot, and a table with many columns needs it. Names of places can be typed loosely, and a minus sign leaves places out.
+**Choosing places.** `variable` is the name of the column to plot, and a table with many columns needs it. Names of places can be typed loosely, and a minus sign leaves places out.
 
 ```r
-sh_plot(lahs, measure = "waiting_list", la = c("Hackney", "Islington"))
-sh_plot(lahs, measure = "waiting_list", region = "London", la = -c("Hackney", "Islington"))
-sh_map(rsh, measure = "ha_social_rent_net", region = "London")
+sh_plot(lahs, variable = "waiting_list", la = c("Hackney", "Islington"))
+sh_plot(lahs, variable = "waiting_list", region = "London", la = -c("Hackney", "Islington"))
+sh_map(rsh, variable = "ha_social_rent_net", region = "London")
 sh_find("empty homes")     # search for anything else in plain words
 ```
 
 **Your own caption.** Every chart and map says where its figures came from, underneath. To write your own, turn that off and add yours.
 
 ```r
-sh_plot(lahs, measure = "waiting_list", la = "Hackney", cite = FALSE) +
+sh_plot(lahs, variable = "waiting_list", la = "Hackney", cite = FALSE) +
   labs(caption = "My own caption")
 ```
 
