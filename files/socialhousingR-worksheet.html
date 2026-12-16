@@ -449,13 +449,17 @@ library(ggplot2)
 
 sh_load(c(&quot;lahs&quot;, &quot;ha_homes&quot;, &quot;supply&quot;), years = 2010:2024, geography = &quot;latest&quot;)</code></pre>
 <ul>
-<li><code>lahs</code> is the Local Authority Housing Statistics return,
-one row for each council and year and a column for each measure.</li>
+<li><code>lahs</code> is the Local Authority Housing Statistics
+return.</li>
 <li><code>ha_homes</code> is the number of housing association homes in
 each district.</li>
-<li><code>supply</code> is new affordable homes, by tenure and
-landlord.</li>
+<li><code>supply</code> is new affordable homes. Its columns are named
+by activity, landlord and tenure, so
+<code>completions_la_social_rent</code> is social rent homes completed
+by councils.</li>
 </ul>
+<p>All three have the same shape, a row for each council and year and a
+column for each variable.</p>
 <p>Open them before doing anything else. In RStudio, click a table in
 the Environment pane. Or use the lines below.</p>
 <pre class="r"><code>dim(lahs)
@@ -474,11 +478,25 @@ names(lahs)[1:25]
 #&gt; [21] &quot;conversions&quot;                         &quot;conversion_resulting_increase_homes&quot;
 #&gt; [23] &quot;conversion_resulting_decrease_homes&quot; &quot;new_builds&quot;                         
 #&gt; [25] &quot;acquisitions&quot;
-unique(supply$tenure)
-#&gt; [1] &quot;Affordable Home Ownership&quot; &quot;Intermediate Rent&quot;        
-#&gt; [3] &quot;Social Rent&quot;               &quot;Affordable Rent&quot;          
-#&gt; [5] &quot;Shared Ownership&quot;          &quot;Unknown&quot;                  
-#&gt; [7] &quot;First Homes&quot;               &quot;London Affordable Rent&quot;</code></pre>
+names(ha_homes)
+#&gt;  [1] &quot;nation&quot;       &quot;la_code&quot;      &quot;la_name&quot;      &quot;year&quot;         &quot;year_start&quot;  
+#&gt;  [6] &quot;year_end&quot;     &quot;period_start&quot; &quot;period_end&quot;   &quot;frequency&quot;    &quot;ha_homes&quot;
+names(supply)[1:15]
+#&gt;  [1] &quot;nation&quot;                                  
+#&gt;  [2] &quot;la_code&quot;                                 
+#&gt;  [3] &quot;la_name&quot;                                 
+#&gt;  [4] &quot;year&quot;                                    
+#&gt;  [5] &quot;year_start&quot;                              
+#&gt;  [6] &quot;year_end&quot;                                
+#&gt;  [7] &quot;period_start&quot;                            
+#&gt;  [8] &quot;period_end&quot;                              
+#&gt;  [9] &quot;frequency&quot;                               
+#&gt; [10] &quot;completions_ha_affordable_home_ownership&quot;
+#&gt; [11] &quot;completions_ha_affordable_rent&quot;          
+#&gt; [12] &quot;completions_ha_first_homes&quot;              
+#&gt; [13] &quot;completions_ha_intermediate_rent&quot;        
+#&gt; [14] &quot;completions_ha_london_affordable_rent&quot;   
+#&gt; [15] &quot;completions_ha_shared_ownership&quot;</code></pre>
 <p><code>lahs</code> has more than 600 columns. <code>sh_find()</code>
 searches them in plain words.</p>
 <pre class="r"><code>sh_find(&quot;waiting list&quot;)
@@ -505,23 +523,23 @@ column that counts empty council homes. What is it called?</p>
 first have to become one, with a row for each council and year.</p>
 <p>Council homes and the waiting list are columns of <code>lahs</code>.
 Housing association homes are in <code>ha_homes</code>. Social rent
-homes built have to be added up from <code>supply</code>, where each row
-is a tenure and landlord.</p>
+homes built have to be added up from <code>supply</code>, which has a
+column for each kind of landlord.</p>
 <pre class="r"><code>built &lt;- supply %&gt;%
-  filter(tenure == &quot;Social Rent&quot;, activity == &quot;completions&quot;, !is.na(la_code)) %&gt;%
-  group_by(la_code, year_start) %&gt;%
-  summarise(built = sum(value), .groups = &quot;drop&quot;)
+  filter(!is.na(la_code)) %&gt;%
+  mutate(built = rowSums(across(matches(&quot;^completions_.*_social_rent$&quot;)))) %&gt;%
+  select(la_code, year_start, built)
 
 panel &lt;- lahs %&gt;%
   select(la_code, la_name, year, year_start, council_stock, waiting_list) %&gt;%
-  left_join(select(ha_homes, la_code, year_start, ha_homes = value),
+  left_join(select(ha_homes, la_code, year_start, ha_homes),
             by = c(&quot;la_code&quot;, &quot;year_start&quot;)) %&gt;%
-  left_join(built, by = c(&quot;la_code&quot;, &quot;year_start&quot;)) %&gt;%
-  mutate(built = coalesce(built, 0))</code></pre>
-<p>The last line matters. <code>supply</code> has a row only where
-something was built, so a council that built no social rent homes in a
-year has no row and would come through the join as missing.
-<code>coalesce(built, 0)</code> turns those into zeros.</p>
+  left_join(built, by = c(&quot;la_code&quot;, &quot;year_start&quot;))</code></pre>
+<p><code>matches()</code> picks the four columns of social rent
+completions, one for each kind of landlord, and <code>rowSums()</code>
+adds them. The published file lists only what was built. The loaded
+table fills that in, so a council that built nothing in a year has a row
+of zeros and nothing goes missing in the join.</p>
 <blockquote>
 <p><strong>Shortcut.</strong> Each table has a function that fetches
 just what you ask for. This one line gives the same <code>built</code>
