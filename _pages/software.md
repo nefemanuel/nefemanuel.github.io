@@ -87,7 +87,7 @@ lahs %>%
                               "2005-06", "2010-11", "2015-16", "2020-21")) +
   scale_y_continuous(labels = scales::comma) +
   labs(title = "RTB sales", x = "Financial year", y = "Homes",
-       caption = "Source: MHCLG, Local Authority Housing Statistics (b2aa).") +
+       caption = "Right to Buy dwellings sold.\nSource: MHCLG, Local Authority Housing Statistics (b2aa).") +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
         plot.title = element_text(face = "bold", size = 14),
@@ -135,7 +135,7 @@ lahs %>%
                               "2006-07", "2011-12", "2016-17", "2021-22")) +
   scale_y_continuous(labels = scales::comma) +
   labs(title = "Waiting list", x = "Financial year", y = "Households", colour = NULL,
-       caption = "Source: MHCLG, Local Authority Housing Statistics (cc1a).") +
+       caption = "Households on housing register (or waiting list).\nSource: MHCLG, Local Authority Housing Statistics (cc1a).") +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
         plot.title = element_text(face = "bold", size = 14),
@@ -183,7 +183,10 @@ sh_boundaries() %>%
                        labels = scales::label_currency(prefix = "£")) +
   labs(title = "Housing association social rent, net", subtitle = "England, 2025-26",
        fill = "£ per week",
-       caption = "Source: Regulator of Social Housing, Statistical Data Return.") +
+       caption = paste("General needs social rent: average weekly net rent, at 31 March.",
+                       "Source: Regulator of Social Housing, Statistical Data Return.",
+                       "Boundaries: Office for National Statistics. Contains OS data © Crown copyright and database right.",
+                       sep = "\n")) +
   theme_void(base_size = 12) +
   theme(plot.background = element_rect(fill = "white", colour = NA),
         plot.title = element_text(face = "bold", size = 14),
@@ -317,7 +320,7 @@ finance %>%
                               "2018-19", "2020-21", "2022-23", "2024-25")) +
   scale_y_continuous(labels = scales::comma) +
   labs(title = "TA gross (real terms, 2025-26 prices)", x = "Financial year", y = "£ thousand",
-       caption = "Source: MHCLG, Revenue outturn (RO4, RS) and capital outturn (COR).") +
+       caption = "Temporary accommodation: total (gross) expenditure.\nSource: MHCLG, Revenue outturn (RO4, RS) and capital outturn (COR).") +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
         plot.title = element_text(face = "bold", size = 14),
@@ -328,11 +331,11 @@ finance %>%
 
 <img src="/images/ta-spend-england.svg" alt="Line chart of gross spending on temporary accommodation by councils in England, 2008-09 to 2024-25, in thousands of pounds at 2025-26 prices" style="width: 100%; max-width: 720px; height: auto;">
 
-**Choosing places.** Names can be typed loosely, and a minus sign leaves places out.
+**Choosing places.** `measure` is the name of the column to plot, and a table with many columns needs it. Names of places can be typed loosely, and a minus sign leaves places out.
 
 ```r
 sh_plot(lahs, measure = "waiting_list", la = c("Hackney", "Islington"))
-sh_areas(lahs, region = "London", la = -c("Hackney", "Islington"))
+sh_plot(lahs, measure = "waiting_list", region = "London", la = -c("Hackney", "Islington"))
 sh_map(rsh, measure = "ha_social_rent_net", region = "London")
 sh_find("empty homes")     # search for anything else in plain words
 ```
