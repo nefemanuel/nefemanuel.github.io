@@ -48,7 +48,7 @@ An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAH
 How to load
 ------
 
-`sh_load()` puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click.
+`sh_load()` puts whole tables in your workspace under plain names, where they show in the Environment pane in RStudio and open with a click. Every loaded table has the same shape, a row for each place and year and a column for each variable. In `supply` the columns are named by activity, landlord and tenure, for example `completions_la_social_rent`, and in `sales` by landlord and scheme, for example `la_rtb_sales`.
 
 ```r
 library(socialhousingR)
@@ -58,7 +58,7 @@ sh_load()                                   # lists the tables it can load
 sh_load("all")                              # loads every table
 ```
 
-The examples below start from seven loaded tables. Run this once, then open any table to see what there is to chart: `View(lahs)`, `names(rents)`, `unique(finance$measure)`.
+The examples below start from seven loaded tables. Run this once, then open any table to see what there is to chart: `View(lahs)`, `names(rents)`, `names(finance)`.
 
 ```r
 sh_load(c("lahs", "supply", "rsh", "ha_homes", "hbt", "rents", "finance"))   # seven tables appear in your workspace
@@ -225,7 +225,7 @@ slice_min(latest, ha_social_rent_net, n = 5)
 change <- ha_homes %>%
   sh_areas(region = "London") %>%
   group_by(la_code) %>%
-  mutate(change = 100 * (value / value[year == "2009-10"] - 1)) %>%
+  mutate(change = 100 * (ha_homes / ha_homes[year == "2009-10"] - 1)) %>%
   ungroup() %>%
   filter(year == "2024-25")
 
@@ -247,9 +247,8 @@ sold <- lahs %>%
 
 # Affordable homes completed by councils, England, by year
 built <- supply %>%
-  filter(landlord == "local_authority", activity == "completions") %>%
   group_by(year_start) %>%
-  summarise(homes = sum(value)) %>%
+  summarise(homes = sum(across(starts_with("completions_la_")))) %>%
   mutate(series = "Completed by councils")
 
 # Both series on one chart
@@ -268,17 +267,17 @@ chart
 
 <img src="/images/rtb-sold-and-built.svg" alt="Line chart of council homes sold under Right to Buy and affordable homes completed by councils in England, 1991-92 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
 
-**Homes by tenure since 1961.** `hbt` is the national series of homes by tenure, one row for each tenure and date.
+**Homes by tenure since 1961.** `hbt` is the national series of homes by tenure, with a row for each date and a column for each tenure. A chart with a line for each tenure wants them stacked in one column, and `pivot_longer()` does that.
 
 ```r
 tenure <- hbt %>%
-  filter(measure != "all_dwellings", period_end >= as.Date("1961-01-01")) %>%
-  mutate(tenure = recode(measure,
-                         owner_occupied = "Owner occupied", private_rented = "Private rented",
-                         local_authority = "Council", housing_association = "Housing association",
-                         other_public_sector = "Other public sector"))
+  filter(period_end >= as.Date("1961-01-01")) %>%
+  select(period_end, "Owner occupied" = owner_occupied, "Private rented" = private_rented,
+         "Council" = local_authority, "Housing association" = housing_association,
+         "Other public sector" = other_public_sector) %>%
+  tidyr::pivot_longer(-period_end, names_to = "tenure", values_to = "homes", values_drop_na = TRUE)
 
-ggplot(tenure, aes(period_end, value / 1e6, colour = tenure)) +
+ggplot(tenure, aes(period_end, homes / 1e6, colour = tenure)) +
   geom_line(linewidth = 1) +
   scale_colour_manual(values = c("Owner occupied" = "#0072B2", "Private rented" = "#D55E00",
                                  "Council" = "#009E73", "Housing association" = "#CC79A7",
@@ -291,33 +290,32 @@ ggplot(tenure, aes(period_end, value / 1e6, colour = tenure)) +
 
 <img src="/images/tenure-england.png" alt="Line chart of homes in England by tenure, 1961 to 2025: owner occupied, private rented, council, housing association and other public sector" style="width: 100%; max-width: 720px; height: auto;">
 
-**Council and housing association rents.** `rents` has the average weekly rent in each district for both kinds of landlord, to 2022-23, in the pounds of each year.
+**Council and housing association rents.** `rents` has the average weekly rent in each district to 2022-23, in the pounds of each year, with a column for council homes and a column for housing association homes.
 
 ```r
 rents %>%
   filter(la_name %in% c("Hackney", "Islington"), year == "2022-23") %>%
-  select(la_name, landlord, value)
-#> Hackney     local_authority       107.67
-#> Islington   local_authority       127.91
-#> Hackney     housing_association   128.57
-#> Islington   housing_association   136.13
+  select(la_name, council_rent, ha_rent)
+#> la_name     council_rent   ha_rent
+#> Hackney           107.67    128.57
+#> Islington         127.91    136.13
 ```
 
-**Spending on temporary accommodation, in real terms.** `finance` has council housing spending, income and capital in thousands of pounds, with the measure named in the `measure` column. `unique(finance$measure)` lists them. Money in the package is in cash terms, the pounds of the year it was spent. `sh_deflate()` adds a `value_real` column in the prices of the latest year, here 2025-26, using HM Treasury's [GDP deflator](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). Each cash figure is multiplied by the deflator index for 2025-26 and divided by the index for its own year. `sh_deflators()` shows the series and the release it came from. In cash terms this spending rose 3.7 times between 2008-09 and 2024-25. In real terms it rose 2.5 times.
+**Spending on temporary accommodation, in real terms.** `finance` has council housing spending, income and capital in thousands of pounds, with a column for each measure. `sh_notes(finance)` says what each one is. Money in the package is in cash terms, the pounds of the year it was spent. `sh_deflate()` adds a `value_real` column in the prices of the latest year, here 2025-26, using HM Treasury's [GDP deflator](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). Each cash figure is multiplied by the deflator index for 2025-26 and divided by the index for its own year. `sh_deflators()` shows the series and the release it came from. In cash terms this spending rose 3.7 times between 2008-09 and 2024-25. In real terms it rose 2.5 times.
 
 ```r
 ta <- sh_totals(finance, measure = "ta_gross") %>%
   filter(year_start <= 2024) %>%
-  sh_deflate()
+  sh_deflate(value = "ta_gross")
 
 sh_plot(ta, value = "value_real")
 
 # or by hand from the loaded table (fy and sh_look are defined in the first example)
 finance %>%
-  filter(measure == "ta_gross", year_start <= 2024) %>%
+  filter(!is.na(ta_gross), year_start <= 2024) %>%
   group_by(year, year_start) %>%
-  summarise(value = sum(value, na.rm = TRUE)) %>%
-  sh_deflate() %>%
+  summarise(ta_gross = sum(ta_gross)) %>%
+  sh_deflate(value = "ta_gross") %>%
   ggplot(aes(year_start, value_real, colour = "England")) +
   geom_line(linewidth = 0.8) +
   geom_point(size = 1.6) +
@@ -380,13 +378,9 @@ lahs %>%
 **2. Right to Buy sales "peaked at 167,000 in 1982/83" (Tunstall, 2020).**
 
 ```r
-council_sales <- sales %>%
-  filter(landlord == "local_authority", disposal_type == "sale")
-
-council_sales %>%
-  filter(disposal_scheme == "Right to Buy") %>%
+sales %>%
   group_by(year) %>%
-  summarise(sold = sum(value)) %>%
+  summarise(sold = sum(la_rtb_sales, na.rm = TRUE)) %>%
   slice_max(sold, n = 1)
 #> 1982-83   167,123
 ```
@@ -395,14 +389,13 @@ council_sales %>%
 
 ```r
 sales %>%
-  filter(disposal_type == "sale", year_start %in% 1980:2017) %>%
-  group_by(landlord) %>%
-  summarise(all_sales = sum(value),
-            to_sitting_tenants = sum(value[disposal_group == "Sales to sitting tenants"]),
-            right_to_buy = sum(value[disposal_scheme == "Right to Buy"]))
-#> landlord             all_sales  to_sitting_tenants  right_to_buy
-#> housing_association    240,548             124,585             0
-#> local_authority      1,882,682           1,851,758     1,843,801
+  filter(year_start %in% 1980:2017) %>%
+  summarise(council_all = sum(la_rtb_sales, la_sitting_tenant_sales, la_lcho_sales, la_other_sales, na.rm = TRUE),
+            council_right_to_buy = sum(la_rtb_sales, na.rm = TRUE),
+            ha_all = sum(ha_sitting_tenant_sales, ha_lcho_sales, ha_other_sales, na.rm = TRUE),
+            ha_to_sitting_tenants = sum(ha_sitting_tenant_sales, na.rm = TRUE))
+#> council_all  council_right_to_buy   ha_all  ha_to_sitting_tenants
+#>   1,882,682             1,843,801  240,548                124,585
 ```
 
 **4. "1.8 million properties in England were purchased under RTB between 1980/81 and 2013/14. The number of dwellings owned by local authorities in England declined from 5.1 million in 1980 to 1.7 million in 2014." (Cole et al., 2015).**
@@ -414,9 +407,8 @@ rtb %>%
 #> 1,793,166
 
 hbt %>%
-  filter(measure == "local_authority",
-         format(period_end, "%Y") %in% c("1980", "2014")) %>%
-  select(period_end, value)
+  filter(!is.na(local_authority), format(period_end, "%Y") %in% c("1980", "2014")) %>%
+  select(period_end, local_authority)
 #> 1980-12-31   5,119,000
 #> 2014-03-31   1,668,772
 ```
@@ -425,8 +417,8 @@ hbt %>%
 
 ```r
 finance %>%
-  filter(measure == "ta_gross", year == "2023-24") %>%
-  summarise(thousand_pounds = sum(value, na.rm = TRUE))
+  filter(year == "2023-24") %>%
+  summarise(thousand_pounds = sum(ta_gross, na.rm = TRUE))
 #> 2,127,183
 ```
 
