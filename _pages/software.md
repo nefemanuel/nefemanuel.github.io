@@ -14,7 +14,7 @@ Getting into the study of social housing can feel daunting when it means downloa
 
 The package should make it easy for researchers new to R to run descriptives, plots and maps, with worked examples to get you started. And, I hope, it proves useful enough to encourage prospective (and current) researchers to take up the study of social housing (at least from a quantitative angle).
 
-I should say up front that this is very much experimental/still in beta. While I've tested it over and over, the function names and outputs may still change, and figures should always be checked against the published source before you rely on them. If you are looking for a package related to UK house prices, planning applications, brownfield land, and local plan data, then have a look at the [ukhousing]([https://github.com/nefemanuel/socialhousingR](https://cran.r-project.org/web/packages/ukhousing/index.html)) R package (credit to Charles Coverdale). 
+I should say up front that this is very much experimental/still in beta. While I've tested it over and over, the function names and outputs may still change, and figures should always be checked against the published source before you rely on them. If you are looking for a package related to UK house prices, planning applications, brownfield land, and local plan data, then have a look at the [ukhousing](https://cran.r-project.org/web/packages/ukhousing/index.html) R package (credit to Charles Coverdale). 
 
 The code is on GitHub at [nefemanuel/socialhousingR](https://github.com/nefemanuel/socialhousingR).
 
