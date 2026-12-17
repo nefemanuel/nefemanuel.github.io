@@ -14,7 +14,7 @@ Getting into the study of social housing can feel daunting when it means downloa
 
 The package should make it easy for researchers new to R to run descriptives, plots and maps, with worked examples and a step-by-step worksheet to get you started. And, I hope, it proves useful enough to encourage prospective (and current) researchers to take up the study of social housing (at least from a quantitative angle).
 
-I should say up front that this is very much experimental/still in beta. While I've tested it over and over, the function names and outputs may still change, and figures should always be checked against the published source before you rely on them.
+I should say up front that this is very much experimental/still in beta. While I've tested it over and over, the function names and outputs may still change, and figures should always be checked against the published source before you rely on them. If you are looking for a package related to UK house prices, planning applications, brownfield land, and local plan data, then have a look at the [ukhousing]([https://github.com/nefemanuel/socialhousingR](https://cran.r-project.org/web/packages/ukhousing/index.html)) R package (credit to Charles Coverdale). 
 
 The code is on GitHub at [nefemanuel/socialhousingR](https://github.com/nefemanuel/socialhousingR).
 
@@ -343,7 +343,9 @@ rents %>%
 #> Islington         127.91    136.13
 ```
 
-**Spending on temporary accommodation, in real terms.** `finance` has council housing spending, income and capital in thousands of pounds, with a column for each variable. `sh_notes(finance)` says what each one is. Money in the package is in cash terms, the pounds of the year it was spent. `sh_deflate()` adds a `value_real` column in the prices of the latest year, here 2025-26, using HM Treasury's [GDP deflator](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). Each cash figure is multiplied by the deflator index for 2025-26 and divided by the index for its own year. `sh_deflators()` shows the series and the release it came from. In cash terms this spending rose 3.7 times between 2008-09 and 2024-25. In real terms it rose 2.5 times.
+**Spending on temporary accommodation, in real terms.** `finance` has council housing spending, income and capital in thousands of pounds, with a column for each variable. `sh_notes(finance)` says what each one is.
+
+Money in the package is in cash terms, the £s of the year it was spent. `sh_deflate()` adds a `value_real` column in the prices of the latest year, here 2025-26, using HM Treasury's [GDP deflator](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). Each cash figure is multiplied by the deflator index for 2025-26 and divided by the index for its own year. `sh_deflators()` shows the series and the release it came from. In cash terms this spending rose 3.7 times between 2008-09 and 2024-25. In real terms it rose 2.5 times.
 
 ```r
 ta <- sh_totals(finance, variable = "ta_gross") %>%
