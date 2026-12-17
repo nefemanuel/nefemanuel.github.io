@@ -479,13 +479,6 @@ Sources, in alphabetical order:
 
 `?sh_worked_examples` in the package has all eleven, each with its source and code.
 
-Worksheet
-------
-
-If you'd like to play around with the data and apply some data analysis to a worked example, here's a [case study worksheet](/files/socialhousingR-worksheet.html) which takes about an hour (maybe more, maybe less) and goes from loading a table to fixed effects and multilevel models. 
-
-The entire premise is based on a research lead who whether councils that build more social rent homes have shorter waiting lists with two analysts who have diverging opinions on an approach. Each scenario tests one of their ideas, says what the model assumes and ends with a task. The tests and packages used are all listed with references. `sh_worksheet("a/folder")` copies the R Markdown file so you can run it yourself.
-
 Status
 ------
 
