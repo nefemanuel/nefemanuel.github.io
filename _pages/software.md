@@ -2,7 +2,7 @@
 layout: archive
 title: "R Package"
 permalink: /r-package/
-share_image: r-package-og-image.png
+share_image: r-package-page-og-image.png
 author_profile: true
 redirect_from:
   - /software/
