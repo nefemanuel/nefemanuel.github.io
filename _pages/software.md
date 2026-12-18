@@ -68,6 +68,8 @@ The package reads the official published tables. Each has its own function, and 
 
 An empty pair of quotes lists what a source holds: `sh_lahs("")` gives every LAHS variable, `sh_rsh("")` the Regulator's, and `sh_core("")` the CORE tables. `sh_live_table()` with nothing in the brackets lists the numbered tables, and `sh_sources()` lists every file with a link to its page on GOV.UK. Each result says where it came from when it is used, for example `Source: LAHS (cc1a)` or `Source: Live Table 115`, and `sh_cite()` gives the wording to cite.
 
+The package also puts every year on consistent council boundaries, works out totals and rates such as the vacancy rate, and says where each figure came from and how to cite it.
+
 How to load
 ------
 
@@ -243,9 +245,25 @@ slice_min(latest, ha_social_rent_net, n = 5)
 | Wokingham | 165.85 | Northumberland | 96.09 |
 | Hammersmith and Fulham | 165.73 | Rochdale | 96.83 |
 
-**A map of change.** `ha_homes` counts housing association homes in each district on 1 April. This works out the change in each London borough between 2010 and 2025 and maps it. On a map of change white is no change, blue a fall and red a rise. London as a whole went from 370,300 to 431,040 homes.
+**A total, an average or a change over several years.** Give `years` a run of years and `summarise` says what to do with them. `"total"` adds them up, `"average"` gives the yearly average (mean) and `"change"` gives the percentage change from the first year to the last. On a map each place is shaded by that one figure. On a chart each place gets a bar. Councils that have since merged are counted together, so the figures sit on today's boundaries. For a rate, such as the vacancy rate, the change is in percentage points.
 
 ```r
+sh_map(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")
+sh_map(lahs, variable = "waiting_list", region = "North East", years = 2010:2024, summarise = "average")
+sh_map(lahs, variable = "waiting_list", region = "North East", years = 2010:2024, summarise = "change")
+sh_plot(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")   # a bar for each council
+```
+
+<img src="/images/waiting-list-average-north-east.svg" alt="Map of the North East shaded by the average number of households on council waiting lists, 2010-11 to 2024-25" style="width: 100%; max-width: 560px; height: auto;">
+
+`ha_homes` counts housing association homes in each district on 1 April, so this maps the change in each London borough between 2010 and 2025. On a map of change white is no change, blue a fall and red a rise. London as a whole went from 370,300 to 431,040 homes.
+
+```r
+sh_map(ha_homes, region = "London", years = 2009:2024, summarise = "change") +
+  labs(title = "Change in housing association homes, London",
+       subtitle = "1 April 2010 to 1 April 2025")
+
+# or work out the change by hand from the loaded table
 change <- ha_homes %>%
   sh_areas(region = "London") %>%
   group_by(la_code) %>%
@@ -258,16 +276,7 @@ sh_map(change, value = "change", region = "London") +
        subtitle = "1 April 2010 to 1 April 2025", fill = "% change")
 ```
 
-<img src="/images/ha-homes-change-london.png" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
-
-**A total or an average over several years.** Give `years` a run of years and `summarise` says what to do with them. `"total"` adds them up and `"average"` gives the yearly average (mean). On a map each place is shaded by that one figure. On a chart each place gets a bar. Councils that have since merged are counted together, so the figures sit on today's boundaries.
-```r
-sh_map(lahs, variable = "waiting_list", region = "North East", years = 2010:2024, summarise = "average")
-sh_map(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")
-sh_plot(lahs, variable = "rtb_sales", region = "North East", years = 2010:2024, summarise = "total")   # a bar for each council
-```
-
-<img src="/images/waiting-list-average-north-east.svg" alt="Map of the North East shaded by the average number of households on council waiting lists, 2010-11 to 2024-25" style="width: 100%; max-width: 560px; height: auto;">
+<img src="/images/ha-homes-change-london.svg" alt="Map of London boroughs shaded by the percentage change in housing association homes between 1 April 2010 and 1 April 2025" style="width: 100%; max-width: 620px; height: auto;">
 
 **Two tables on one chart.** The loaded tables are ordinary tables, so they go straight into `dplyr` and `ggplot2`. This sets council homes sold under Right to Buy against the affordable homes councils completed, from 1991-92, the first year of the supply figures. Completed homes include acquisitions as well as new build.
 
@@ -394,17 +403,6 @@ sh_plot(lahs, variable = "waiting_list", la = "Hackney", cite = FALSE) +
   labs(caption = "My own caption")
 ```
 
-What it covers
-------
-
-* Council housing by local authority from 1978-79, from the Local Authority Housing Statistics. This includes stock, empty homes, waiting lists, lettings, evictions and sales.
-* Housing association stock, rents, sales and empty homes from the Regulator of Social Housing, by area and by landlord.
-* New affordable homes, and sales and demolitions by scheme.
-* Local authority housing finance: capital from 2000-01, spending from 2007-08 and the Housing Revenue Account from 2012-13.
-* New lettings from CORE and the national series in the housing live tables.
-
-It also puts every year on consistent council boundaries, works out totals and rates such as the vacancy rate, and says where each figure came from and how to cite it.
-
 Published figures reproduced
 ------
 
@@ -414,49 +412,47 @@ The package reproduces figures published by MHCLG, Shelter, the National Audit O
 sh_load(c("lahs", "sales", "rtb", "hbt", "finance"))
 ```
 
+`count(wt = x)` adds up column `x` and leaves out the blanks.
+
 **1. "There were 1.34 million households on local authority housing registers" at 31 March 2025 (MHCLG, 2025).**
 
 ```r
-lahs %>%
-  filter(year == "2024-25") %>%
-  summarise(waiting_list = sum(waiting_list, na.rm = TRUE))
+lahs %>% filter(year == "2024-25") %>% count(wt = waiting_list)
 #> 1,340,527
 ```
 
 **2. Right to Buy sales "peaked at 167,000 in 1982/83" (Tunstall, 2020).**
 
 ```r
-sales %>%
-  group_by(year) %>%
-  summarise(sold = sum(la_rtb_sales, na.rm = TRUE)) %>%
-  slice_max(sold, n = 1)
+sales %>% count(year, wt = la_rtb_sales, sort = TRUE) %>% head(1)
 #> 1982-83   167,123
 ```
 
 **3. "Between 1980/81 and 2017/18, 1.9 million council homes and 0.1 million housing association homes were bought in England" (Tunstall, 2020).** The council figure matches every kind of council sale. Right to Buy alone gives 1.84 million. The housing association figure matches sales to sitting tenants. All housing association sales come to 0.24 million.
 
 ```r
-sales %>%
+# every kind of sale, added up over the years
+sold <- sales %>%
   filter(year >= "1980-81", year <= "2017-18") %>%
-  summarise(council_all = sum(la_rtb_sales, la_sitting_tenant_sales, la_lcho_sales, la_other_sales, na.rm = TRUE),
-            council_right_to_buy = sum(la_rtb_sales, na.rm = TRUE),
-            ha_all = sum(ha_sitting_tenant_sales, ha_lcho_sales, ha_other_sales, na.rm = TRUE),
-            ha_to_sitting_tenants = sum(ha_sitting_tenant_sales, na.rm = TRUE))
-#> council_all  council_right_to_buy   ha_all  ha_to_sitting_tenants
-#>   1,882,682             1,843,801  240,548                124,585
+  summarise(across(ends_with("_sales"), ~ sum(.x, na.rm = TRUE)))
+
+sold %>% select(starts_with("la_")) %>% sum()   # all council sales
+#> 1,882,682
+sold$la_rtb_sales                               # Right to Buy alone
+#> 1,843,801
+sold %>% select(starts_with("ha_")) %>% sum()   # all housing association sales
+#> 240,548
+sold$ha_sitting_tenant_sales                    # to sitting tenants
+#> 124,585
 ```
 
 **4. "1.8 million properties in England were purchased under RTB between 1980/81 and 2013/14. The number of dwellings owned by local authorities in England declined from 5.1 million in 1980 to 1.7 million in 2014." (Cole et al., 2015).**
 
 ```r
-rtb %>%
-  filter(year >= "1980-81", year <= "2013-14") %>%
-  summarise(bought = sum(rtb_sales, na.rm = TRUE))
+rtb %>% filter(year >= "1980-81", year <= "2013-14") %>% count(wt = rtb_sales)
 #> 1,793,166
 
-hbt %>%
-  filter(year %in% c("1980-81", "2013-14")) %>%
-  select(year, local_authority)
+hbt %>% filter(year %in% c("1980-81", "2013-14")) %>% select(year, local_authority)
 #> 1980-81   5,118,000
 #> 2013-14   1,668,772
 ```
@@ -464,9 +460,7 @@ hbt %>%
 **5. "£2.13 billion spent on temporary accommodation by local authorities in 2023-24" (National Audit Office, 2025).**
 
 ```r
-finance %>%
-  filter(year == "2023-24") %>%
-  summarise(thousand_pounds = sum(ta_gross, na.rm = TRUE))
+finance %>% filter(year == "2023-24") %>% count(wt = ta_gross)   # in thousands of pounds
 #> 2,127,183
 ```
 
