@@ -424,7 +424,7 @@ sh_totals(lahs, variable = "waiting_list") %>% filter(year == "2024-25")
 **2. Right to Buy sales "peaked at 167,000 in 1982/83" (Tunstall, 2020).**
 
 ```r
-sh_totals(sales, variable = "la_rtb_sales") %>% slice_max(la_rtb_sales)
+sh_totals(sales, variable = "la_rtb_sales") %>% arrange(desc(la_rtb_sales))   # highest year first
 #> 1982-83   167,123
 ```
 
