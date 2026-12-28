@@ -18,6 +18,10 @@ I should say up front that this is very much experimental/still in beta. While I
 
 The code is on GitHub at [nefemanuel/socialhousingR](https://github.com/nefemanuel/socialhousingR).
 
+What's new
+------
+**28 December 2026.** Maps can now be drawn with a hexagon of the same size for each council, a rate that rests on very few homes can be left grey, and every council can be put in a row from lowest to highest. There is an example of each under Examples. Run the install lines again to get them. Every change is listed in the [NEWS file](https://github.com/nefemanuel/socialhousingR/blob/main/NEWS.md).
+
 Install
 ------
 
@@ -387,9 +391,17 @@ finance %>%
 
 <img src="/images/ta-spend-england.svg" alt="Line chart of gross spending on temporary accommodation by councils in England, 2008-09 to 2024-25, in thousands of pounds at 2025-26 prices" style="width: 100%; max-width: 720px; height: auto;">
 
-**One hexagon for each council.** A map drawn by land area hands most of the page to Northumberland and Cornwall, while five of the ten longest waiting lists are in London boroughs you can barely see. [hexmap](https://github.com/mitchelloharawild/hexmap), by Mitchell O'Hara-Wild and Emi Tanaka, swaps every council for a hexagon of the same size and keeps it close to where it sits on the map. It is not on CRAN yet, so it installs from GitHub. I took the idea from Emi Tanaka's slides, [Visualising Spatial Data in R](https://emitanaka.org/slides/SARA2026/).
+**One hexagon for each council.** A map drawn by land area hands most of the page to Northumberland and Cornwall, while five of the ten longest waiting lists are in London boroughs you can barely see. `shape = "hex"` gives every council a hexagon of the same size and keeps it close to where it sits on the map. I took the idea from Emi Tanaka's slides, [Visualising Spatial Data in R](https://emitanaka.org/slides/SARA2026/).
 
-The loaded tables keep the code each source gave a council, and LAHS still lists Barnsley and Sheffield under their old ones. Asking for `geography = "latest"` puts every council on the code the boundaries use. `anti_join()` then shows any council left without a figure.
+```r
+sh_map(lahs, variable = "waiting_list", shape = "hex")
+```
+
+<img src="/images/waiting-list-hex-map.svg" alt="Map of households on council waiting lists in England in 2024-25, with a hexagon of the same size for each council" style="width: 100%; max-width: 620px; height: auto;">
+
+The layout comes with the package. It was made with [hexmap](https://github.com/mitchelloharawild/hexmap), by Mitchell O'Hara-Wild and Emi Tanaka. To set the two maps side by side, or to choose your own bands, build it by hand with hexmap. It is not on CRAN yet, so it installs from GitHub.
+
+The loaded tables keep the code each source gave a council, and LAHS still lists Barnsley and Sheffield under their old ones. `sh_map()` sorts that out for you. By hand, asking for `geography = "latest"` puts every council on the code the boundaries use, and `anti_join()` then shows any council left without a figure.
 
 ```r
 library(sf)
@@ -431,70 +443,27 @@ bind_rows(councils %>% st_transform(st_crs(hexes)) %>% mutate(map = "By land are
 
 <img src="/images/waiting-list-hex.svg" alt="Two maps of households on council waiting lists in England at 31 March 2025, one drawn by land area and one with a hexagon of the same size for each council" style="width: 100%; max-width: 820px; height: auto;">
 
-**Greying out a rate that rests on very little.** Pendle council owns one home and it is empty, so its vacancy rate is 100%. Coloured by that rate, Pendle would look like the worst place in England for empty homes. Here a council only gets a colour if it owns 1,000 homes or more. The other 136 are grey, and 26 of those own no homes at all. The hexagons are the ones made above.
+**Greying out a rate that rests on very little.** Pendle council owns one home and it is empty, so its vacancy rate is 100%. Coloured by that rate, Pendle would look like the worst place in England for empty homes. `min_base` takes the name of a column and the least it may be, and leaves every place under it grey. Here that is the 136 councils with fewer than 1,000 homes, and 26 of those own no homes at all.
 
 ```r
-empty <- sh_lahs(c("vacancy rate", "council stock"), years = 2024, geography = "latest") %>%
-  mutate(rate = cut(vacancy_rate, c(0, 1, 2, 3, 4, 100), include.lowest = TRUE,
-                    labels = c("Under 1%", "1 to 2%", "2 to 3%", "3 to 4%", "4% or more")),
-         rate = if_else(council_stock >= 1000, rate, NA))     # too few homes for a rate to mean much
-
-hexes %>%
-  left_join(empty, by = "la_code") %>%
-  ggplot() +
-  geom_sf(aes(fill = rate), colour = "white", linewidth = 0.2) +
-  scale_fill_brewer(palette = "Blues", na.value = "grey88",
-                    labels = ~ replace_na(.x, "Fewer than 1,000 homes")) +
-  labs(title = "Empty council homes", subtitle = "England, 31 March 2025",
-       fill = "Share of council homes",
-       caption = paste("Vacant council homes as a percentage of council homes. One hexagon for each council.",
-                       "Grey: the council owns fewer than 1,000 homes, or none.",
-                       "Source: MHCLG, Local Authority Housing Statistics (a1a; calculated from e1a, a1a).",
-                       sep = "\n")) +
-  theme_void(base_size = 12) +
-  theme(plot.background = element_rect(fill = "white", colour = NA),
-        plot.title = element_text(face = "bold", size = 14),
-        plot.subtitle = element_text(colour = "#4D4D4D"),
-        plot.title.position = "plot", plot.caption.position = "plot",
-        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5),
-        plot.margin = margin(10, 10, 10, 10))
+empty <- sh_lahs(c("vacancy rate", "council stock"))
+sh_map(empty, variable = "vacancy_rate", shape = "hex", min_base = c(council_stock = 1000))
 ```
 
-<img src="/images/empty-homes-hex.svg" alt="Hexagon map of empty council homes as a share of council homes in England at 31 March 2025, with councils that own fewer than 1,000 homes in grey" style="width: 100%; max-width: 620px; height: auto;">
+<img src="/images/empty-homes-hex.svg" alt="Hexagon map of the vacancy rate of council homes in England in 2024-25, with councils that own fewer than 1,000 homes in grey" style="width: 100%; max-width: 620px; height: auto;">
 
 Of the councils with a colour, Woking has the highest rate, 11.0%.
 
-**Every council in a row.** Sorting the councils from lowest to highest shows how far the ends are from the middle. Half of the 138 councils here count fewer than 3% of their homes as not decent. Birmingham counts 72.5%. Each figure is the council's own count of homes that do not meet the Decent Homes Standard.
+**Every council in a row.** `rank = TRUE` draws one year as a dot for each council, from the lowest figure to the highest, and names the three highest. It shows how far the ends are from the middle. Half of the 138 councils here count fewer than 3% of their homes as not decent. Birmingham counts 72.5%. Each figure is the council's own count of homes that do not meet the Decent Homes Standard.
 
 ```r
-not_decent <- lahs %>%
-  filter(year == "2024-25", council_stock >= 1000) %>%
-  mutate(share = 100 * nondecent_homes_year_end_f16_version / council_stock) %>%
-  filter(!is.na(share)) %>%
-  arrange(share) %>%
-  mutate(place = row_number())
-
-ggplot(not_decent, aes(place, share)) +
-  geom_point(colour = "#0072B2", size = 1.6) +
-  geom_text(data = filter(not_decent, share > 25), aes(label = la_name),
-            hjust = 1, nudge_x = -2.5, size = 3.4, colour = "#4D4D4D") +
-  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
-  labs(title = "Council homes that are not decent", subtitle = "England, 31 March 2025",
-       x = "Councils, lowest to highest", y = "Share of the council's homes",
-       caption = paste("Number of non-decent dwellings as at 31 March, as a share of council homes.",
-                       "Councils with 1,000 homes or more that gave a figure.",
-                       "Source: MHCLG, Local Authority Housing Statistics (f16a, a1a).", sep = "\n")) +
-  theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
-        axis.text.x = element_blank(),
-        plot.title = element_text(face = "bold", size = 14),
-        plot.subtitle = element_text(colour = "#4D4D4D"),
-        plot.title.position = "plot", plot.caption.position = "plot",
-        plot.background = element_rect(fill = "white", colour = NA),
-        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5))
+lahs %>%
+  mutate(not_decent_share = 100 * nondecent_homes_year_end_f16_version / council_stock) %>%
+  sh_plot(variable = "not_decent_share", years = 2024, rank = TRUE, min_base = c(council_stock = 1000)) +
+  labs(title = "Council homes that are not decent")
 ```
 
-<img src="/images/non-decent-councils.svg" alt="Dot plot of the share of council homes that are not decent in each council in England at 31 March 2025, sorted from lowest to highest, with Kensington and Chelsea, Southampton and Birmingham labelled" style="width: 100%; max-width: 720px; height: auto;">
+<img src="/images/non-decent-councils.svg" alt="Dot plot of the share of council homes that are not decent in each council in England in 2024-25, sorted from lowest to highest, with Kensington and Chelsea, Southampton and Birmingham labelled" style="width: 100%; max-width: 720px; height: auto;">
 
 **Sold and built, council by council.** Since 2012-13, 171 councils have sold homes under Right to Buy and 20 of them built more than they sold. `new_builds` counts homes the council built itself, so homes it bought are left out, unlike the supply figures in the chart further up.
 
