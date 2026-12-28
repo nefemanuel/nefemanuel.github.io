@@ -5,14 +5,12 @@ permalink: /research/
 author_profile: true
 ---
 
-My research sits at the intersection of housing studies, social policy and urban inequality, with a particular focus on how austerity-era reforms have reshaped the capacity of local authorities to maintain, manage and invest in social housing.
-
-It is driven by a commitment to understanding how housing systems produce and reproduce inequalities, and to examining the consequences of poor-quality homes, disinvestment in local authority stock and the policy decisions that constrain the lives of low-income households.
+My research is about council (and social) housing, local government finance and wellbeing. I tend to focus on the bottom of the distribution rather than the top, and on what policy can do to narrow the gaps in housing, health and wealth between the worst off and everyone else.
 
 Doctoral research
 ======
 
-My thesis examines local authority housing disinvestment, tenure transitions and resident outcomes in England. It links the British Household Panel Survey and Understanding Society to local government expenditure and housing records.
+My thesis follows households over two decades by linking the British Household Panel Survey and Understanding Society to local government expenditure and housing records, and focuses on the period since austerity began in 2010. It is made up of three papers.
 
 **Repairs spending and wellbeing.** How does investment in the upkeep of council housing affect residents' mental and physical wellbeing, and are tenants in poor conditions more sensitive to it? Published in *Housing Studies* (2026); see [Publications](/publications/).
 
@@ -23,9 +21,9 @@ My thesis examines local authority housing disinvestment, tenure transitions and
 [Oxford Housing (OxHouse) Research Group](http://www.spi.ox.ac.uk/student-led-research-initiatives#oxhouse)
 ======
 
-I co-founded and chair [OxHouse](http://www.spi.ox.ac.uk/student-led-research-initiatives#oxhouse), a cross-departmental group for researchers at the University of Oxford working on housing. The group was set up as housing research at Oxford is spread across many departments with the aim of encouraging exchange and collaboration between them.
+[OxHouse](http://www.spi.ox.ac.uk/student-led-research-initiatives#oxhouse) is a cross-departmental group for researchers at the University of Oxford working on housing. The group was set up as housing research at Oxford is spread across many departments with the aim of encouraging exchange and collaboration between them.
 
-The group meets twice a term. Members present either early-stage projects in a short format or fully developed papers for detailed comment. We also share conferences, seminars and job postings and put members with overlapping interests in touch with one another.
+The group meets twice a term. Members present either early-stage projects in a short format or fully developed papers for detailed comment. We also share conferences, seminars and job postings and put members with overlapping interests in touch with one another. Do reach out if you'd like to get involved!
 
 Methods and data
 ======

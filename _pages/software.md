@@ -387,6 +387,145 @@ finance %>%
 
 <img src="/images/ta-spend-england.svg" alt="Line chart of gross spending on temporary accommodation by councils in England, 2008-09 to 2024-25, in thousands of pounds at 2025-26 prices" style="width: 100%; max-width: 720px; height: auto;">
 
+**One hexagon for each council.** A map drawn by land area hands most of the page to Northumberland and Cornwall, while five of the ten longest waiting lists are in London boroughs you can barely see. [hexmap](https://github.com/mitchelloharawild/hexmap), by Mitchell O'Hara-Wild and Emi Tanaka, swaps every council for a hexagon of the same size and keeps it close to where it sits on the map. It is not on CRAN yet, so it installs from GitHub. I took the idea from Emi Tanaka's slides, [Visualising Spatial Data in R](https://emitanaka.org/slides/SARA2026/).
+
+The loaded tables keep the code each source gave a council, and LAHS still lists Barnsley and Sheffield under their old ones. Asking for `geography = "latest"` puts every council on the code the boundaries use. `anti_join()` then shows any council left without a figure.
+
+```r
+library(sf)
+library(hexmap)      # remotes::install_github("mitchelloharawild/hexmap")
+
+councils <- sh_boundaries()
+hexes    <- hexmap(councils, layout_shape(region_name))     # regions stay in one piece
+
+waiting <- sh_lahs("waiting list", years = 2024, geography = "latest") %>%
+  mutate(households = cut(waiting_list, c(0, 1000, 2500, 5000, 10000, Inf), include.lowest = TRUE,
+                          labels = c("Under 1,000", "1,000 to 2,499", "2,500 to 4,999",
+                                     "5,000 to 9,999", "10,000 or more")))
+
+anti_join(councils, waiting, by = "la_code")     # no rows, so every council has its figure
+
+bind_rows(councils %>% st_transform(st_crs(hexes)) %>% mutate(map = "By land area"),
+          hexes %>% mutate(map = "One hexagon for each council")) %>%
+  left_join(waiting, by = "la_code") %>%
+  ggplot() +
+  geom_sf(aes(fill = households), colour = "white", linewidth = 0.1) +
+  facet_wrap(~ map) +
+  scale_fill_brewer(palette = "Blues") +
+  labs(title = "Households on council waiting lists", subtitle = "England, 31 March 2025",
+       fill = "Households",
+       caption = paste("Households on housing register (or waiting list).",
+                       "Source: MHCLG, Local Authority Housing Statistics (cc1a).",
+                       "Boundaries: Office for National Statistics. Contains OS data © Crown copyright and database right.",
+                       sep = "\n")) +
+  theme_void(base_size = 12) +
+  theme(plot.background = element_rect(fill = "white", colour = NA),
+        plot.title = element_text(face = "bold", size = 14),
+        plot.subtitle = element_text(colour = "#4D4D4D"),
+        strip.text = element_text(size = 11, margin = margin(8, 0, 6, 0)),
+        plot.title.position = "plot", plot.caption.position = "plot",
+        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5),
+        plot.margin = margin(10, 10, 10, 10))
+```
+
+<img src="/images/waiting-list-hex.svg" alt="Two maps of households on council waiting lists in England at 31 March 2025, one drawn by land area and one with a hexagon of the same size for each council" style="width: 100%; max-width: 820px; height: auto;">
+
+**Greying out a rate that rests on very little.** Pendle council owns one home and it is empty, so its vacancy rate is 100%. Coloured by that rate, Pendle would look like the worst place in England for empty homes. Here a council only gets a colour if it owns 1,000 homes or more. The other 136 are grey, and 26 of those own no homes at all. The hexagons are the ones made above.
+
+```r
+empty <- sh_lahs(c("vacancy rate", "council stock"), years = 2024, geography = "latest") %>%
+  mutate(rate = cut(vacancy_rate, c(0, 1, 2, 3, 4, 100), include.lowest = TRUE,
+                    labels = c("Under 1%", "1 to 2%", "2 to 3%", "3 to 4%", "4% or more")),
+         rate = if_else(council_stock >= 1000, rate, NA))     # too few homes for a rate to mean much
+
+hexes %>%
+  left_join(empty, by = "la_code") %>%
+  ggplot() +
+  geom_sf(aes(fill = rate), colour = "white", linewidth = 0.2) +
+  scale_fill_brewer(palette = "Blues", na.value = "grey88",
+                    labels = ~ replace_na(.x, "Fewer than 1,000 homes")) +
+  labs(title = "Empty council homes", subtitle = "England, 31 March 2025",
+       fill = "Share of council homes",
+       caption = paste("Vacant council homes as a percentage of council homes. One hexagon for each council.",
+                       "Grey: the council owns fewer than 1,000 homes, or none.",
+                       "Source: MHCLG, Local Authority Housing Statistics (a1a; calculated from e1a, a1a).",
+                       sep = "\n")) +
+  theme_void(base_size = 12) +
+  theme(plot.background = element_rect(fill = "white", colour = NA),
+        plot.title = element_text(face = "bold", size = 14),
+        plot.subtitle = element_text(colour = "#4D4D4D"),
+        plot.title.position = "plot", plot.caption.position = "plot",
+        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5),
+        plot.margin = margin(10, 10, 10, 10))
+```
+
+<img src="/images/empty-homes-hex.svg" alt="Hexagon map of empty council homes as a share of council homes in England at 31 March 2025, with councils that own fewer than 1,000 homes in grey" style="width: 100%; max-width: 620px; height: auto;">
+
+Of the councils with a colour, Woking has the highest rate, 11.0%.
+
+**Every council in a row.** Sorting the councils from lowest to highest shows how far the ends are from the middle. Half of the 138 councils here count fewer than 3% of their homes as not decent. Birmingham counts 72.5%. Each figure is the council's own count of homes that do not meet the Decent Homes Standard.
+
+```r
+not_decent <- lahs %>%
+  filter(year == "2024-25", council_stock >= 1000) %>%
+  mutate(share = 100 * nondecent_homes_year_end_f16_version / council_stock) %>%
+  filter(!is.na(share)) %>%
+  arrange(share) %>%
+  mutate(place = row_number())
+
+ggplot(not_decent, aes(place, share)) +
+  geom_point(colour = "#0072B2", size = 1.6) +
+  geom_text(data = filter(not_decent, share > 25), aes(label = la_name),
+            hjust = 1, nudge_x = -2.5, size = 3.4, colour = "#4D4D4D") +
+  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
+  labs(title = "Council homes that are not decent", subtitle = "England, 31 March 2025",
+       x = "Councils, lowest to highest", y = "Share of the council's homes",
+       caption = paste("Number of non-decent dwellings as at 31 March, as a share of council homes.",
+                       "Councils with 1,000 homes or more that gave a figure.",
+                       "Source: MHCLG, Local Authority Housing Statistics (f16a, a1a).", sep = "\n")) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+        axis.text.x = element_blank(),
+        plot.title = element_text(face = "bold", size = 14),
+        plot.subtitle = element_text(colour = "#4D4D4D"),
+        plot.title.position = "plot", plot.caption.position = "plot",
+        plot.background = element_rect(fill = "white", colour = NA),
+        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5))
+```
+
+<img src="/images/non-decent-councils.svg" alt="Dot plot of the share of council homes that are not decent in each council in England at 31 March 2025, sorted from lowest to highest, with Kensington and Chelsea, Southampton and Birmingham labelled" style="width: 100%; max-width: 720px; height: auto;">
+
+**Sold and built, council by council.** Since 2012-13, 171 councils have sold homes under Right to Buy and 20 of them built more than they sold. `new_builds` counts homes the council built itself, so homes it bought are left out, unlike the supply figures in the chart further up.
+
+```r
+replaced <- sh_lahs(c("rtb sales", "new builds"), years = 2012:2024, geography = "latest") %>%
+  group_by(la_name) %>%
+  summarise(sold = sum(rtb_sales, na.rm = TRUE), built = sum(new_builds, na.rm = TRUE)) %>%
+  filter(sold > 0)
+
+ggplot(replaced, aes(sold, built)) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey60", linetype = "dashed") +
+  geom_point(colour = "#0072B2", size = 1.8, alpha = 0.7) +
+  ggrepel::geom_text_repel(data = filter(replaced, sold > 3000 | built > 800), aes(label = la_name),
+                           size = 3.4, colour = "#4D4D4D", segment.colour = "grey70") +   # install.packages("ggrepel"), keeps the names apart
+  scale_x_continuous(labels = scales::comma) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Council homes sold and built, by council", subtitle = "England, 2012-13 to 2024-25",
+       x = "Sold under Right to Buy", y = "Built by the council",
+       caption = paste("Right to Buy dwellings sold, and new builds during year. Each dot is a council that sold a home.",
+                       "Councils above the dashed line built more homes than they sold.",
+                       "Source: MHCLG, Local Authority Housing Statistics (b2aa, a4c).", sep = "\n")) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold", size = 14),
+        plot.subtitle = element_text(colour = "#4D4D4D"),
+        plot.title.position = "plot", plot.caption.position = "plot",
+        plot.background = element_rect(fill = "white", colour = NA),
+        plot.caption = element_text(hjust = 0, colour = "#4D4D4D", size = 8.5))
+```
+
+<img src="/images/sold-and-built-councils.svg" alt="Scatter plot of council homes sold under Right to Buy against homes built by the council, for each council in England, 2012-13 to 2024-25" style="width: 100%; max-width: 720px; height: auto;">
+
 **Choosing places.** `variable` is the name of the column to plot, and a table with many columns needs it. Names of places can be typed loosely, and a minus sign leaves places out.
 
 ```r

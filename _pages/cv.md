@@ -11,8 +11,6 @@ redirect_from:
 
 [Download CV - Nov 2026 (PDF)]({{ base_path }}/files/cv.pdf)
 
-*Last updated November 2026.*
-
 <object data="{{ base_path }}/files/cv.pdf#view=FitH" type="application/pdf" style="width: 100%; height: 1100px; border: 1px solid #ddd;">
   <p>Your browser cannot show the PDF here. <a href="{{ base_path }}/files/cv.pdf">Open my CV</a> instead.</p>
 </object>
