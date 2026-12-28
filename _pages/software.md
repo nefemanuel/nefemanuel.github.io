@@ -444,10 +444,10 @@ bind_rows(councils %>% st_transform(st_crs(hexes)) %>% mutate(map = "By land are
 
 ```r
 empty <- sh_lahs(c("vacancy rate", "council stock"))
-sh_map(empty, variable = "vacancy_rate", shape = "hex", min_base = c(council_stock = 1000))
+sh_map(empty, variable = "vacancy_rate", min_base = c(council_stock = 1000))
 ```
 
-<img src="/images/empty-homes-hex.svg" alt="Hexagon map of the vacancy rate of council homes in England in 2024-25, with councils that own fewer than 1,000 homes in grey" style="width: 100%; max-width: 620px; height: auto;">
+<img src="/images/empty-homes-map.svg" alt="Map of the vacancy rate of council homes in England in 2024-25, with councils that own fewer than 1,000 homes in grey" style="width: 100%; max-width: 620px; height: auto;">
 
 Of the councils with a colour, Woking has the highest rate, 11.0%.
 
@@ -461,6 +461,14 @@ lahs %>%
 ```
 
 <img src="/images/non-decent-councils.svg" alt="Dot plot of the share of council homes that are not decent in each council in England in 2024-25, sorted from lowest to highest, with Kensington and Chelsea, Southampton and Birmingham labelled" style="width: 100%; max-width: 720px; height: auto;">
+
+With 30 places or fewer every place is named, as with evictions from council homes in the London boroughs.
+
+```r
+sh_plot(lahs, variable = "evictions", region = "London", years = 2024, rank = TRUE)
+```
+
+<img src="/images/evictions-london.svg" alt="Dot plot of evictions from council homes in each London borough in 2024-25, from City of London with the fewest to Lambeth with the most" style="width: 100%; max-width: 720px; height: auto;">
 
 **Sold and built, council by council.** Since 2012-13, 171 councils have sold homes under Right to Buy and 20 of them built more than they sold. `new_builds` counts homes the council built itself, so homes it bought are left out, unlike the supply figures in the chart further up.
 
