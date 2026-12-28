@@ -399,7 +399,7 @@ sh_map(lahs, variable = "waiting_list", shape = "hex")
 
 <img src="/images/waiting-list-hex-map.svg" alt="Map of households on council waiting lists in England in 2024-25, with a hexagon of the same size for each council" style="width: 100%; max-width: 620px; height: auto;">
 
-The layout comes with the package. It was made with [hexmap](https://github.com/mitchelloharawild/hexmap), by Mitchell O'Hara-Wild and Emi Tanaka. To set the two maps side by side, or to choose your own bands, build it by hand with hexmap. It is not on CRAN yet, so it installs from GitHub.
+The layout comes with the package. It was made with [hexmap](https://github.com/mitchelloharawild/hexmap), by Mitchell O'Hara-Wild and Emi Tanaka. To set the two maps side by side, build it by hand with hexmap. It is not on CRAN yet, so it installs from GitHub.
 
 The loaded tables keep the code each source gave a council, and LAHS still lists Barnsley and Sheffield under their old ones. `sh_map()` sorts that out for you. By hand, asking for `geography = "latest"` puts every council on the code the boundaries use, and `anti_join()` then shows any council left without a figure.
 
@@ -411,10 +411,7 @@ councils <- sh_boundaries()
 set.seed(2026)                                              # hexmap shuffles a little, so this gives the same map each time
 hexes    <- hexmap(councils, layout_shape(region_name))     # regions stay in one piece
 
-waiting <- sh_lahs("waiting list", years = 2024, geography = "latest") %>%
-  mutate(households = cut(waiting_list, c(0, 1000, 2500, 5000, 10000, Inf), include.lowest = TRUE,
-                          labels = c("Under 1,000", "1,000 to 2,499", "2,500 to 4,999",
-                                     "5,000 to 9,999", "10,000 or more")))
+waiting <- sh_lahs("waiting list", years = 2024, geography = "latest")
 
 anti_join(councils, waiting, by = "la_code")     # no rows, so every council has its figure
 
@@ -422,10 +419,10 @@ bind_rows(councils %>% st_transform(st_crs(hexes)) %>% mutate(map = "By land are
           hexes %>% mutate(map = "One hexagon for each council")) %>%
   left_join(waiting, by = "la_code") %>%
   ggplot() +
-  geom_sf(aes(fill = households), colour = "white", linewidth = 0.1) +
+  geom_sf(aes(fill = waiting_list), colour = "grey55", linewidth = 0.15) +
   facet_wrap(~ map) +
-  scale_fill_brewer(palette = "Blues") +
-  labs(title = "Households on council waiting lists", subtitle = "England, 31 March 2025",
+  scale_fill_gradientn(colours = c("#2166AC", "#F7F7F7", "#B2182B"), labels = scales::comma) +
+  labs(title = "Waiting list", subtitle = "England, 2024-25",
        fill = "Households",
        caption = paste("Households on housing register (or waiting list).",
                        "Source: MHCLG, Local Authority Housing Statistics (cc1a).",
@@ -441,7 +438,7 @@ bind_rows(councils %>% st_transform(st_crs(hexes)) %>% mutate(map = "By land are
         plot.margin = margin(10, 10, 10, 10))
 ```
 
-<img src="/images/waiting-list-hex.svg" alt="Two maps of households on council waiting lists in England at 31 March 2025, one drawn by land area and one with a hexagon of the same size for each council" style="width: 100%; max-width: 820px; height: auto;">
+<img src="/images/waiting-list-hex.svg" alt="Two maps of households on council waiting lists in England in 2024-25, one drawn by land area and one with a hexagon of the same size for each council" style="width: 100%; max-width: 820px; height: auto;">
 
 **Greying out a rate that rests on very little.** Pendle council owns one home and it is empty, so its vacancy rate is 100%. Coloured by that rate, Pendle would look like the worst place in England for empty homes. `min_base` takes the name of a column and the least it may be, and leaves every place under it grey. Here that is the 136 councils with fewer than 1,000 homes, and 26 of those own no homes at all.
 
