@@ -210,18 +210,22 @@
 <circle cx='230.63' cy='272.81' r='2.27' style='stroke-width: 0.71; stroke: #0072B2; stroke-opacity: 0.70; fill: #0072B2; fill-opacity: 0.70;' />
 <circle cx='74.76' cy='295.28' r='2.27' style='stroke-width: 0.71; stroke: #0072B2; stroke-opacity: 0.70; fill: #0072B2; fill-opacity: 0.70;' />
 <circle cx='116.67' cy='267.11' r='2.27' style='stroke-width: 0.71; stroke: #0072B2; stroke-opacity: 0.70; fill: #0072B2; fill-opacity: 0.70;' />
-<text x='224.08' y='189.90' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='106.52px' lengthAdjust='spacingAndGlyphs'>Barking and Dagenham</text>
-<text x='479.91' y='53.10' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='54.40px' lengthAdjust='spacingAndGlyphs'>Birmingham</text>
-<text x='90.57' y='213.56' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='24.49px' lengthAdjust='spacingAndGlyphs'>Brent</text>
-<text x='87.72' y='164.16' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='50.37px' lengthAdjust='spacingAndGlyphs'>Cambridge</text>
-<text x='143.29' y='182.54' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='40.23px' lengthAdjust='spacingAndGlyphs'>Hackney</text>
-<text x='132.96' y='206.24' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='45.57px' lengthAdjust='spacingAndGlyphs'>Hounslow</text>
-<text x='449.95' y='245.15' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='27.78px' lengthAdjust='spacingAndGlyphs'>Leeds</text>
-<text x='303.75' y='276.36' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='42.16px' lengthAdjust='spacingAndGlyphs'>Leicester</text>
-<text x='310.96' y='202.48' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='53.01px' lengthAdjust='spacingAndGlyphs'>Nottingham</text>
-<text x='244.93' y='219.80' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='41.51px' lengthAdjust='spacingAndGlyphs'>Sandwell</text>
-<text x='288.57' y='262.10' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='40.96px' lengthAdjust='spacingAndGlyphs'>Sheffield</text>
-<text x='174.75' y='114.41' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='48.89px' lengthAdjust='spacingAndGlyphs'>Southwark</text>
+<line x1='509.06' y1='54.61' x2='510.66' y2='54.56' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='106.56' y1='166.00' x2='103.15' y2='167.98' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='431.09' y1='252.13' x2='434.53' y2='250.13' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='293.78' y1='278.22' x2='290.34' y2='280.21' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='286.15' y1='204.30' x2='282.69' y2='206.30' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='254.83' y1='211.00' x2='258.35' y2='208.96' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='318.59' y1='255.27' x2='315.12' y2='257.28' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<line x1='193.58' y1='100.41' x2='190.15' y2='102.40' style='stroke-width: 1.07; stroke: #B3B3B3;' />
+<text x='480.06' y='58.13' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='54.40px' lengthAdjust='spacingAndGlyphs'>Birmingham</text>
+<text x='116.50' y='164.20' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='50.37px' lengthAdjust='spacingAndGlyphs'>Cambridge</text>
+<text x='421.20' y='260.96' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='27.78px' lengthAdjust='spacingAndGlyphs'>Leeds</text>
+<text x='303.74' y='276.42' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='42.16px' lengthAdjust='spacingAndGlyphs'>Leicester</text>
+<text x='296.13' y='202.50' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='53.01px' lengthAdjust='spacingAndGlyphs'>Nottingham</text>
+<text x='244.96' y='219.83' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='41.51px' lengthAdjust='spacingAndGlyphs'>Sandwell</text>
+<text x='328.46' y='253.47' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='40.96px' lengthAdjust='spacingAndGlyphs'>Sheffield</text>
+<text x='203.52' y='98.61' text-anchor='middle' style='font-size: 9.67px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='48.89px' lengthAdjust='spacingAndGlyphs'>Southwark</text>
 </g>
 <g clip-path='url(#cpMC4wMHw1NDAuMDB8MC4wMHwzNzQuNDA=)'>
 <text x='47.08' y='298.77' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='6.06px' lengthAdjust='spacingAndGlyphs'>0</text>
