@@ -396,6 +396,7 @@ library(sf)
 library(hexmap)      # remotes::install_github("mitchelloharawild/hexmap")
 
 councils <- sh_boundaries()
+set.seed(2026)                                              # hexmap shuffles a little, so this gives the same map each time
 hexes    <- hexmap(councils, layout_shape(region_name))     # regions stay in one piece
 
 waiting <- sh_lahs("waiting list", years = 2024, geography = "latest") %>%
@@ -506,8 +507,9 @@ replaced <- sh_lahs(c("rtb sales", "new builds"), years = 2012:2024, geography =
 ggplot(replaced, aes(sold, built)) +
   geom_abline(slope = 1, intercept = 0, colour = "grey60", linetype = "dashed") +
   geom_point(colour = "#0072B2", size = 1.8, alpha = 0.7) +
-  ggrepel::geom_text_repel(data = filter(replaced, sold > 3000 | built > 800), aes(label = la_name),
-                           size = 3.4, colour = "#4D4D4D", segment.colour = "grey70") +   # install.packages("ggrepel"), keeps the names apart
+  ggrepel::geom_text_repel(data = filter(replaced, sold > 3000 | built > 1000), aes(label = la_name),
+                           size = 3.4, colour = "#4D4D4D", segment.colour = "grey70",
+                           min.segment.length = 0, seed = 1) +     # install.packages("ggrepel"), keeps the names apart
   scale_x_continuous(labels = scales::comma) +
   scale_y_continuous(labels = scales::comma) +
   labs(title = "Council homes sold and built, by council", subtitle = "England, 2012-13 to 2024-25",
